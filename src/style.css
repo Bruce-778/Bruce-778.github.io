@@ -130,10 +130,10 @@ main:focus { outline:none; }
 .experience-meta { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 12px; font-size:13px; }
 .experience-type { color:var(--blue-deep); font-weight:600; }
 .experience-date { margin-left:auto; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
-.experience-identity { display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; align-items:center; margin-top:16px; }
-.experience-mark { display:grid; place-items:center; width:clamp(42px,4.3vw,52px); aspect-ratio:1; }
-.experience-mark img { width:100%; height:100%; object-fit:contain; }
-.experience-mark svg { width:100%; height:100%; padding:11px; border-radius:14px; background:var(--paper-deep); color:var(--blue-deep); }
+.institution-identity { display:flex; align-items:center; gap:14px; }
+.institution-identity > :last-child { min-width:0; }
+.institution-mark { flex:none; width:clamp(42px,4.3vw,52px); height:auto; aspect-ratio:1; object-fit:contain; }
+.experience-identity { margin-top:16px; }
 .experience-content h3 { margin:0; font-size:clamp(17px,1.6vw,20px); line-height:1.4; font-weight:600; letter-spacing:-.02em; }
 .experience-content strong { display:block; margin-top:4px; color:var(--blue-deep); font-size:14px; line-height:1.5; font-weight:500; }
 .experience-detail { flex:1; margin:14px 0 15px; color:var(--ink-soft); font-size:14px; }
@@ -178,7 +178,8 @@ main:focus { outline:none; }
 .education-meta { display:flex; align-items:center; flex-wrap:wrap; gap:12px; min-height:24px; }
 .education-date { color:var(--ink-soft); font-size:14px; white-space:nowrap; }
 .study-status { padding:2px 10px; border-radius:999px; background:#e9f1ed; color:#45695a; font-size:12px; line-height:1.5; }
-.education-copy h3 { margin:10px 0 0; font-size:22px; font-weight:600; line-height:1.4; letter-spacing:-.025em; text-wrap:balance; }
+.education-identity { margin-top:10px; }
+.education-copy h3 { margin:0; font-size:22px; font-weight:600; line-height:1.4; letter-spacing:-.025em; text-wrap:balance; }
 .degree-meta { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-top:9px; color:var(--ink-soft); font-size:14px; }
 .degree-meta span { white-space:nowrap; }
 .degree-meta span + span { padding-left:12px; border-left:1px solid var(--line); }

@@ -4,18 +4,21 @@ import githubIcon from './icons/github-logo.svg?raw';
 import resumeIcon from './icons/file-text.svg?raw';
 import downloadIcon from './icons/download-simple.svg?raw';
 import locationIcon from './icons/map-pin.svg?raw';
-import databaseIcon from './icons/database.svg?raw';
-import suitcaseIcon from './icons/suitcase-rolling.svg?raw';
 import medalIcon from './icons/medal.svg?raw';
 
 const contactIcon = svg => `<span class="contact-icon" aria-hidden="true">${svg}</span>`;
 
-const experienceMarks = {
-  pku: '<img src="./assets/institutions/pku.png" width="54" height="54" alt="" />',
-  ecnu: '<img src="./assets/institutions/ecnu.png" width="54" height="54" alt="" />',
-  zhengzhi: databaseIcon,
-  xiooh: suitcaseIcon,
+const universityMarks = {
+  pku: 'pku.png',
+  ecnu: 'ecnu.png',
+  cityu: 'cityu.svg',
+  zjut: 'zjut.png',
 };
+
+function universityMark(id) {
+  const file = universityMarks[id];
+  return file ? `<img class="institution-mark" src="./assets/institutions/${file}" width="52" height="52" alt="" />` : '';
+}
 
 const content = {
   zh: {
@@ -580,8 +583,8 @@ function render() {
                   <span class="experience-type">${type}</span>
                   <span class="experience-date">${date}</span>
                 </div>
-                <div class="experience-identity">
-                  <span class="experience-mark" aria-hidden="true">${experienceMarks[id]}</span>
+                <div class="institution-identity experience-identity">
+                  ${universityMark(id)}
                   <div class="experience-content">
                     <h3>${place}</h3>
                     <strong>${role}</strong>
@@ -624,7 +627,10 @@ function render() {
               <div class="education-image"><img src="${school.image}" alt="${school.imageAlt}" loading="lazy" /></div>
               <div class="education-copy">
                 <div class="education-meta"><span class="education-date">${school.date}</span>${school.status ? `<span class="study-status">${school.status}</span>` : ''}</div>
-                <h3>${phrases(school.name)}</h3>
+                <div class="institution-identity education-identity">
+                  ${universityMark(school.id)}
+                  <h3>${phrases(school.name)}</h3>
+                </div>
                 <div class="degree-meta"><span>${school.degree}</span><span>${school.faculty}</span></div>
                 <p class="education-program">${phrases(school.program)}</p>
                 ${school.programEn ? `<p class="education-program-en" lang="en">${phrases(school.programEn)}</p>` : ''}
