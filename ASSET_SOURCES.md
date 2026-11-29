@@ -24,4 +24,10 @@ The older `public/assets/papers/` figure files are retained in the repository fo
 
 ## UI icons — updated 2026-11-12
 
-The six regular-weight SVG icons in `src/icons/` are unmodified assets from [Phosphor Icons](https://github.com/phosphor-icons/core), pinned to commit `2b75f3ad12b420c9504ef05df8d2564a28f8500e`: envelope-simple, github-logo, file-text, download-simple, map-pin, and medal. Contact icons are displayed at 18px using the site's existing blue accent; the GCCCE 2025 nomination badge uses a 17px medal in sage green. The upstream MIT license is retained in `src/icons/LICENSE`. No external icon runtime or font is loaded.
+The regular-weight SVG icons in `src/icons/` are unmodified assets from [Phosphor Icons](https://github.com/phosphor-icons/core), pinned to commit `2b75f3ad12b420c9504ef05df8d2564a28f8500e`: envelope-simple, github-logo, file-text, download-simple, map-pin, medal, database, and suitcase-rolling. Contact icons are displayed at 18px using the site's existing blue accent; the GCCCE 2025 nomination badge uses a 17px medal in sage green. The upstream MIT license is retained in `src/icons/LICENSE`. No external icon runtime or font is loaded.
+
+
+## University marks in work experience
+
+- Peking University. The red seal comes from the [official circular emblem package](https://vim.pku.edu.cn/docs/20240527144201516364.zip) on the [visual identity site](https://vim.pku.edu.cn/xzzq/).
+- East China Normal University. The red circular seal is cropped from the university’s [official mark reference](https://www.ecnu.edu.cn/info/1086/53318.htm). Both seals retain their original colors.

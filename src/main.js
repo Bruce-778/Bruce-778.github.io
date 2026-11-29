@@ -4,9 +4,18 @@ import githubIcon from './icons/github-logo.svg?raw';
 import resumeIcon from './icons/file-text.svg?raw';
 import downloadIcon from './icons/download-simple.svg?raw';
 import locationIcon from './icons/map-pin.svg?raw';
+import databaseIcon from './icons/database.svg?raw';
+import suitcaseIcon from './icons/suitcase-rolling.svg?raw';
 import medalIcon from './icons/medal.svg?raw';
 
 const contactIcon = svg => `<span class="contact-icon" aria-hidden="true">${svg}</span>`;
+
+const experienceMarks = {
+  pku: '<img src="./assets/institutions/pku.png" width="54" height="54" alt="" />',
+  ecnu: '<img src="./assets/institutions/ecnu.png" width="54" height="54" alt="" />',
+  zhengzhi: databaseIcon,
+  xiooh: suitcaseIcon,
+};
 
 const content = {
   zh: {
@@ -53,10 +62,10 @@ const content = {
     experience: {
       title: '实习经历',
       items: [
-        ['实习', '2023.08 — 2024.04', '希游旅行有限公司', '产品与客户服务', '优化用车服务流程与用户转化', ['70+ 日均订单', '60% 二销转化率']],
-        ['实习', '2025.04 — 2025.05', '整智智能信息技术（杭州）有限公司', '数据标注员', '复核教育文本，推动返工率下降 30%', ['120+ 教育文本', '85%+ 通过率']],
-        ['项目实习', '2025.08', '华东师范大学智能教育学院', '项目研究实习生', '研究 K–12 学习特征，参与智能体设计', ['学习研究', '智能体设计']],
-        ['项目研究', '2026.02 — 2026.04', '北京大学', '复杂学习任务与智能体协同研究', '完成眼动数据清洗、分析与可视化', ['40 位学生', '3,500+ 条记录']],
+        ['xiooh', '实习', '2023.08 — 2024.04', '希游旅行有限公司', '产品与客户服务', '优化用车服务流程与用户转化', ['70+ 日均订单', '60% 二销转化率']],
+        ['zhengzhi', '实习', '2025.04 — 2025.05', '整智智能信息技术（杭州）有限公司', '数据标注员', '复核教育文本，推动返工率下降 30%', ['120+ 教育文本', '85%+ 通过率']],
+        ['ecnu', '项目实习', '2025.08', '华东师范大学智能教育学院', '项目研究实习生', '研究 K–12 学习特征，参与智能体设计', ['学习研究', '智能体设计']],
+        ['pku', '项目研究', '2026.02 — 2026.04', '北京大学', '复杂学习任务与智能体协同研究', '完成眼动数据清洗、分析与可视化', ['40 位学生', '3,500+ 条记录']],
       ],
     },
     work: {
@@ -177,10 +186,10 @@ const content = {
     experience: {
       title: 'Work experience',
       items: [
-        ['Internship', 'Aug 2023 — Apr 2024', 'Xiooh Travel', 'Product & Customer Service', 'Improved ride services and customer conversion', ['70+ daily orders', '60% upsell conversion']],
-        ['Internship', 'Apr — May 2025', 'Zhengzhi Intelligent Information Technology', 'Data Annotator', 'Reviewed educational texts and reduced rework by 30%', ['120+ texts', '85%+ pass rate']],
-        ['Research intern', 'Aug 2025', 'East China Normal University', 'Research Intern · Intelligent Education', 'Studied K–12 learning and supported agent design', ['Learning research', 'Agent design']],
-        ['Research', 'Feb — Apr 2026', 'Peking University', 'Complex Learning & Agent Collaboration', 'Cleaned, analysed, and visualised eye-tracking data', ['40 students', '3,500+ records']],
+        ['xiooh', 'Internship', 'Aug 2023 — Apr 2024', 'Xiooh Travel', 'Product & Customer Service', 'Improved ride services and customer conversion', ['70+ daily orders', '60% upsell conversion']],
+        ['zhengzhi', 'Internship', 'Apr — May 2025', 'Zhengzhi Intelligent Information Technology', 'Data Annotator', 'Reviewed educational texts and reduced rework by 30%', ['120+ texts', '85%+ pass rate']],
+        ['ecnu', 'Research intern', 'Aug 2025', 'East China Normal University', 'Research Intern · Intelligent Education', 'Studied K–12 learning and supported agent design', ['Learning research', 'Agent design']],
+        ['pku', 'Research', 'Feb — Apr 2026', 'Peking University', 'Complex Learning & Agent Collaboration', 'Cleaned, analysed, and visualised eye-tracking data', ['40 students', '3,500+ records']],
       ],
     },
     work: {
@@ -564,7 +573,22 @@ function render() {
 
         <section class="section-pad experience-section" id="experience">
           <div class="section-heading"><h2>${copy.experience.title}</h2></div>
-          <div class="experience-list">${copy.experience.items.slice().reverse().map(([type, date, place, role, detail, result], index) => `<article class="experience-item" data-reading-anchor="experience-${index}"><div class="experience-meta"><span class="experience-type">${type}</span><span class="experience-date">${date}</span></div><div class="experience-content"><h3>${place}</h3><strong>${role}</strong><p>${detail}</p></div><div class="experience-result">${result.map(item => `<span>${item}</span>`).join('')}</div></article>`).join('')}</div>
+          <div class="experience-list">
+            ${copy.experience.items.slice().reverse().map(([id, type, date, place, role, detail, result]) => `
+              <article class="experience-item" data-reading-anchor="experience-${id}">
+                <div class="experience-meta">
+                  <span class="experience-type">${type}</span>
+                  <span class="experience-mark" aria-hidden="true">${experienceMarks[id]}</span>
+                  <span class="experience-date">${date}</span>
+                </div>
+                <div class="experience-content">
+                  <h3>${place}</h3>
+                  <strong>${role}</strong>
+                  <p>${detail}</p>
+                </div>
+                <ul class="experience-result">${result.map(item => `<li>${item}</li>`).join('')}</ul>
+              </article>`).join('')}
+          </div>
         </section>
 
         <section class="work-section" id="work">
