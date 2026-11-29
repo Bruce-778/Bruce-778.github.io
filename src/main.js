@@ -303,7 +303,7 @@ function protectLineEndings() {
   const selectors = [
     'h2', '.hero-motto',
     '.bt-profile-story p', '.gallery-caption h3', '.gallery-caption p',
-    '.experience-content h3', '.experience-content strong', '.experience-content p',
+    '.experience-content h3', '.experience-content strong', '.experience-detail',
     '.project-body > p', '.lab-item h3', '.lab-item p',
     '.publication-copy h3 a',
     '.award-list > li', '.site-footer > span:first-child',
@@ -578,14 +578,16 @@ function render() {
               <article class="experience-item" data-reading-anchor="experience-${id}">
                 <div class="experience-meta">
                   <span class="experience-type">${type}</span>
-                  <span class="experience-mark" aria-hidden="true">${experienceMarks[id]}</span>
                   <span class="experience-date">${date}</span>
                 </div>
-                <div class="experience-content">
-                  <h3>${place}</h3>
-                  <strong>${role}</strong>
-                  <p>${detail}</p>
+                <div class="experience-identity">
+                  <span class="experience-mark" aria-hidden="true">${experienceMarks[id]}</span>
+                  <div class="experience-content">
+                    <h3>${place}</h3>
+                    <strong>${role}</strong>
+                  </div>
                 </div>
+                <p class="experience-detail">${detail}</p>
                 <ul class="experience-result">${result.map(item => `<li>${item}</li>`).join('')}</ul>
               </article>`).join('')}
           </div>
