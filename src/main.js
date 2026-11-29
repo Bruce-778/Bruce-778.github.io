@@ -20,29 +20,25 @@ const content = {
       ['contact', '联系'],
     ],
     hero: {
-      eyebrow: 'BRUCE TU / 屠炳豪',
       title: 'Bruce Tu',
-      nameCn: '屠炳豪',
+      alias: '屠炳豪',
       motto: 'Always be proud of yourself',
       note: '香港城市大学 · 计算机与信息工程硕士在读',
       primary: '查看作品',
       secondary: '查看简历',
       portraitAlt: '屠炳豪的肖像照片',
-      portraitPlace: '宁波 · NINGBO',
-      floating: ['MSc CIE @ CityU', '杭州 / 宁波'],
+      location: '杭州 / 宁波',
     },
     about: {
-      kicker: '01 / ABOUT',
       title: '关于我',
-      body: '香港城市大学计算机与信息工程硕士在读。',
-      body2: '教育技术学背景，关注人机交互与 AI 应用。',
+      body: '我本科就读于浙江工业大学教育技术学专业。',
+      body2: '现在研究人机交互，也独立开发旅行产品。',
       metrics: [
         { value: 2800, suffix: '+', label: '独立访客' },
         { value: 100, suffix: '+', label: '有效咨询' },
         { value: 40, suffix: '%', label: '咨询到下单转化' },
         { value: 4, suffix: '', label: '软件著作权' },
       ],
-      chips: ['人机交互', 'AI 应用', '教育技术'],
       metricsNote: '前三项为 Xiooh Travel 项目数据',
       galleryLabel: '学习、项目与论文',
       gallery: [
@@ -52,7 +48,6 @@ const content = {
       ],
     },
     experience: {
-      kicker: '02 / EXPERIENCE',
       title: '实习经历',
       items: [
         ['实习', '2023.08 — 2024.04', '希游旅行有限公司', '产品与客户服务', '优化用车服务流程与用户转化', ['70+ 日均订单', '60% 二销转化率']],
@@ -62,34 +57,29 @@ const content = {
       ],
     },
     work: {
-      kicker: '03 / PROJECTS',
       title: '项目经历',
       visit: '访问网站',
       cards: [
         {
           id: 'travel',
-          label: '01 / LIVE PRODUCT',
           title: 'Xiooh Travel',
           titleEn: '日本机场接送服务',
           body: '独立完成需求、交互与开发，覆盖预订和订单查询。',
           metric: ['150+ 订单', '¥12 万+ GMV'],
           image: './assets/xioohtravel.png',
           url: 'https://xioohtravel.com/',
-          tags: ['产品负责人', '独立开发', 'Next.js / Supabase'],
-          logo: true,
+          stack: 'Next.js / Supabase',
           alt: 'Xiooh Travel 网站界面截图',
         },
         {
           id: 'planner',
-          label: '02 / AI PRODUCT',
           title: 'XioohPlanner',
           titleEn: 'AI 日本旅行规划',
           body: '根据目的地、预算与偏好生成行程，支持多城市规划。',
           metric: ['多城市规划', '行程分享'],
           image: './assets/xioohplanner.png',
           url: 'https://xioohplanner.vercel.app/',
-          tags: ['AI 旅行规划', '用户体验', 'Vercel / Maps'],
-          logo: false,
+          stack: 'Vercel / Maps',
           alt: 'XioohPlanner 网站界面截图',
         },
       ],
@@ -100,7 +90,6 @@ const content = {
       ],
     },
     journey: {
-      kicker: '04 / EDUCATION',
       title: '学习经历',
       items: [
         {
@@ -119,17 +108,15 @@ const content = {
           image: './assets/zjut-campus.jpg', imageAlt: '浙江工业大学校园',
         },
       ],
-      credentials: [['会议论文', 'GCCCE 2025', 'ICIC 2026', 'EMNLP 2025'], ['毕业成果', '优秀本科毕业论文', '4 项软件著作权']],
       papers: [
         ['Do Large Language Models Suffer from Cognitive Overload?', 'ICIC 2026 · 第一作者'],
         ['新课标视域下信息科技课程游戏化教学模式设计与应用', 'GCCCE 2025 · 第一作者'],
         ['Educator-role Moral and Normative Large Language Models Profiling', 'EMNLP 2025 · 共同作者'],
         ['Cultivating Collaborative Problem-Solving Skills in the Era of Human-AI Interaction', 'CITERS 2025 · 第一作者'],
       ],
-      awards: ['浙江工业大学优秀毕业生', '浙江工业大学二等奖学金', '浙江工业大学创新奖学金', 'NECCS 三等奖', '浙江省大学生金融创新大赛金奖', '全国大学生数学竞赛二等奖'],
+      awards: ['浙江工业大学优秀毕业生', '浙江工业大学二等奖学金', '浙江工业大学创新奖学金', 'NECCS 三等奖', '浙江省大学生金融创新大赛金奖', '全国大学生数学竞赛二等奖', '优秀本科毕业论文', '4 项软件著作权'],
     },
     contact: {
-      kicker: '06 / CONTACT',
       title: '联系我',
       emailLabel: 'Email',
       emailAltLabel: 'Gmail',
@@ -142,7 +129,6 @@ const content = {
     footer: '© 2026 屠炳豪 Bruce Tu',
     toggle: 'EN',
     ariaToggle: '切换到英文',
-    scrollHint: '向下探索',
   },
   en: {
     nav: [
@@ -155,28 +141,25 @@ const content = {
       ['contact', 'Contact'],
     ],
     hero: {
-      eyebrow: 'HI, I’M BRUCE',
       title: 'Binghao Tu',
+      alias: '(Bruce)',
       motto: 'Always be proud of yourself',
       note: 'MSc student at City University of Hong Kong',
       primary: 'See selected work',
       secondary: 'View résumé',
       portraitAlt: 'Portrait of Binghao Tu, also known as Bruce',
-      portraitPlace: 'NINGBO',
-      floating: ['MSc CIE @ CityU', 'Hangzhou / Ningbo'],
+      location: 'Hangzhou / Ningbo',
     },
     about: {
-      kicker: '01 / ABOUT',
       title: 'About me',
-      body: 'MSc in Computer and Information Engineering at CityU.',
-      body2: 'Educational technology, HCI, and AI applications.',
+      body: 'I studied educational technology at Zhejiang University of Technology.',
+      body2: 'I now study human–computer interaction and build travel tools.',
       metrics: [
         { value: 2800, suffix: '+', label: 'Unique visitors' },
         { value: 100, suffix: '+', label: 'Qualified leads' },
         { value: 40, suffix: '%', label: 'Conversion' },
         { value: 4, suffix: '', label: 'Copyrights' },
       ],
-      chips: ['Human–computer interaction', 'AI applications', 'Educational technology'],
       metricsNote: 'First three metrics: Xiooh Travel project results',
       galleryLabel: 'Education, projects, and publications',
       gallery: [
@@ -186,7 +169,6 @@ const content = {
       ],
     },
     experience: {
-      kicker: '02 / EXPERIENCE',
       title: 'Work experience',
       items: [
         ['Internship', 'Aug 2023 — Apr 2024', 'Xiooh Travel', 'Product & Customer Service', 'Improved ride services and customer conversion', ['70+ daily orders', '60% upsell conversion']],
@@ -196,34 +178,29 @@ const content = {
       ],
     },
     work: {
-      kicker: '03 / PROJECTS',
       title: 'Projects',
       visit: 'Visit website',
       cards: [
         {
           id: 'travel',
-          label: '01 / LIVE PRODUCT',
           title: 'Xiooh Travel',
           titleEn: 'Japan airport transfers',
           body: 'Designed and built the booking flow and order lookup.',
           metric: ['150+ orders', '¥120k+ GMV'],
           image: './assets/xioohtravel.png',
           url: 'https://xioohtravel.com/',
-          tags: ['Product lead', 'Independent build', 'Next.js / Supabase'],
-          logo: true,
+          stack: 'Next.js / Supabase',
           alt: 'Xiooh Travel website screenshot',
         },
         {
           id: 'planner',
-          label: '02 / AI PRODUCT',
           title: 'XioohPlanner',
           titleEn: 'AI Japan trip planner',
           body: 'Multi-city itineraries tailored to destinations, budget, and preferences.',
           metric: ['Multi-city routes', 'Shareable itineraries'],
           image: './assets/xioohplanner.png',
           url: 'https://xioohplanner.vercel.app/',
-          tags: ['AI travel planning', 'Experience design', 'Vercel / Maps'],
-          logo: false,
+          stack: 'Vercel / Maps',
           alt: 'XioohPlanner website screenshot',
         },
       ],
@@ -234,7 +211,6 @@ const content = {
       ],
     },
     journey: {
-      kicker: '04 / EDUCATION',
       title: 'Learning experience',
       items: [
         {
@@ -252,17 +228,15 @@ const content = {
           image: './assets/zjut-campus.jpg', imageAlt: 'Zhejiang University of Technology campus',
         },
       ],
-      credentials: [['Conferences', 'GCCCE 2025', 'ICIC 2026', 'EMNLP 2025'], ['Graduation', 'Outstanding undergraduate thesis', '4 software copyrights']],
       papers: [
         ['Do Large Language Models Suffer from Cognitive Overload?', 'ICIC 2026 · First author'],
         ['Gamified Teaching Models for Information Technology under the New Curriculum', 'GCCCE 2025 · First author'],
         ['Educator-role Moral and Normative Large Language Models Profiling', 'EMNLP 2025 · Co-author'],
         ['Cultivating Collaborative Problem-Solving Skills in the Era of Human-AI Interaction', 'CITERS 2025 · First author'],
       ],
-      awards: ['Outstanding Graduate, ZJUT', 'ZJUT Second-class Scholarship', 'ZJUT Innovation Scholarship', 'NECCS Third Prize', 'Zhejiang Financial Innovation Gold Award', 'National Mathematics Contest Second Prize'],
+      awards: ['Outstanding Graduate, ZJUT', 'ZJUT Second-class Scholarship', 'ZJUT Innovation Scholarship', 'NECCS Third Prize', 'Zhejiang Financial Innovation Gold Award', 'National Mathematics Contest Second Prize', 'Outstanding undergraduate thesis', '4 software copyrights'],
     },
     contact: {
-      kicker: '06 / CONTACT',
       title: 'Contact',
       emailLabel: 'Email',
       emailAltLabel: 'Gmail',
@@ -275,7 +249,6 @@ const content = {
     footer: '© 2026 Binghao Tu (Bruce)',
     toggle: '中',
     ariaToggle: '切换到中文',
-    scrollHint: 'Scroll to explore',
   },
 };
 
@@ -318,7 +291,7 @@ function protectLineEndings() {
     '.experience-content h3', '.experience-content strong', '.experience-content p',
     '.project-body > p', '.lab-item h3', '.lab-item p',
     '.publication-copy h3 a',
-    '.award-list > span', '.site-footer > span:first-child',
+    '.award-list > li', '.site-footer > span:first-child',
   ].join(',');
   document.querySelectorAll(selectors).forEach(element => {
     if (element.children.length) return;
@@ -367,12 +340,12 @@ function setupGallery(copy) {
     if (announce) status.textContent = `${galleryIndex + 1} / ${slides.length} · ${copy.gallery[galleryIndex].title}`;
   };
   selectors.forEach((button, i) => button.addEventListener('click', () => show(i)));
-  gallery.addEventListener('keydown', event => {
+  gallery.querySelector('.gallery-selectors').addEventListener('keydown', event => {
     const target = { ArrowLeft: galleryIndex - 1, ArrowRight: galleryIndex + 1, Home: 0, End: slides.length - 1 }[event.key];
     if (target === undefined) return;
     event.preventDefault();
     show(target);
-    if (event.target.hasAttribute('data-gallery-select')) selectors[galleryIndex].focus({ preventScroll: true });
+    selectors[galleryIndex].focus({ preventScroll: true });
   });
   const stage = gallery.querySelector('.gallery-stage');
   let start = null;
@@ -544,31 +517,33 @@ function render() {
       <main id="main-content" tabindex="-1">
         <section class="hero section-pad" id="intro">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span>${copy.hero.eyebrow}</div>
-            <h1>${copy.hero.title}${copy.hero.nameCn ? `<small>${copy.hero.nameCn}</small>` : ''}</h1>
+            <h1><span>${copy.hero.title}</span> <small>${copy.hero.alias}</small></h1>
             <p class="hero-motto">${copy.hero.motto}</p>
+            <div class="hero-note"><span class="status-dot"></span><span>${copy.hero.note}</span></div>
             <div class="hero-actions">
               <a class="button button-quiet" href="#work">${copy.hero.primary}</a>
               <a class="button button-quiet" href="./assets/bruce-tu-resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看简历（PDF，新标签页打开）' : 'View résumé (Chinese PDF, opens in a new tab)'}">${copy.hero.secondary}</a>
             </div>
-            <div class="hero-note"><span class="status-dot"></span><span>${copy.hero.note}</span></div>
           </div>
           <div class="portrait-wrap">
             <div class="portrait-orbit orbit-one"></div>
             <div class="portrait-orbit orbit-two"></div>
             <div class="portrait-card">
               <img src="./assets/profile.jpg" alt="${copy.hero.portraitAlt}" />
-              <div class="portrait-caption"><span>${copy.hero.portraitPlace}</span></div>
             </div>
-            <div class="floating-card floating-top"><span class="card-label">CURRENTLY</span><strong>${copy.hero.floating[0]}</strong></div>
-            <div class="floating-card floating-bottom"><span>${copy.hero.floating[1]}</span></div>
+            <div class="floating-card floating-bottom"><span>${copy.hero.location}</span></div>
           </div>
-          <a class="scroll-cue" href="#about"><span class="scroll-line"></span>${copy.scrollHint}</a>
         </section>
 
         <section class="section-pad bt-profile-section" id="about">
           <div class="bt-profile-layout">
-            <div class="bt-profile-story"><div class="about-lead"><span class="section-kicker">${copy.about.kicker}</span><h2>${copy.about.title}</h2></div><p>${copy.about.body}</p><p>${copy.about.body2}</p><div class="chip-row">${copy.about.chips.map(chip => `<span>${chip}</span>`).join('')}</div></div>
+            <div class="bt-profile-story">
+              <div class="section-heading"><h2>${copy.about.title}</h2></div>
+              <p>${copy.about.body}</p>
+              <p>${copy.about.body2}</p>
+              <div class="bt-profile-metrics" role="group" aria-label="${lang === 'zh' ? '作品与研究成果' : 'Project and research highlights'}">${copy.about.metrics.map(metric => `<div class="bt-profile-metric"><strong class="metric-value" data-counter data-target="${metric.value}" data-suffix="${metric.suffix}" aria-label="${metric.value.toLocaleString('en-US')}${metric.suffix}">${metric.value.toLocaleString('en-US')}${metric.suffix}</strong><span>${metric.label}</span></div>`).join('')}</div>
+              <small class="metrics-note">${copy.about.metricsNote}</small>
+            </div>
             <div class="interest-gallery" role="region" aria-roledescription="${lang === 'zh' ? '图片轮播' : 'carousel'}" aria-label="${copy.about.galleryLabel}">
               <div class="gallery-stage">
                 ${copy.about.gallery.map((slide, index) => `<figure class="gallery-slide gallery-${slide.kind}${index === galleryIndex ? ' is-current' : ''}" aria-hidden="${index !== galleryIndex}" ${index !== galleryIndex ? 'inert' : ''}><img src="./assets/${slide.image}" alt="${slide.alt}" loading="lazy" draggable="false" /><figcaption class="gallery-caption"><div><h3>${slide.title}</h3><p>${slide.detail}</p></div><a class="content-link" href="${slide.url}" ${slide.url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${slide.link}: ${slide.title}">${slide.link}</a></figcaption></figure>`).join('')}
@@ -577,18 +552,16 @@ function render() {
               <span class="gallery-status sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
             </div>
           </div>
-          <div class="bt-profile-metrics" aria-label="${lang === 'zh' ? '作品与研究成果' : 'Project and research highlights'}">${copy.about.metrics.map(metric => `<div class="bt-profile-metric"><strong class="metric-value" data-counter data-target="${metric.value}" data-suffix="${metric.suffix}" aria-label="${metric.value.toLocaleString('en-US')}${metric.suffix}">${metric.value.toLocaleString('en-US')}${metric.suffix}</strong><span>${metric.label}</span></div>`).join('')}</div>
-          <p class="metrics-note">${copy.about.metricsNote}</p>
         </section>
 
         <section class="section-pad experience-section" id="experience">
-          <div class="section-heading"><span class="section-kicker">${copy.experience.kicker}</span><h2>${copy.experience.title}</h2></div>
+          <div class="section-heading"><h2>${copy.experience.title}</h2></div>
           <div class="experience-list">${copy.experience.items.slice().reverse().map(([type, date, place, role, detail, result], index) => `<article class="experience-item" data-reading-anchor="experience-${index}"><div class="experience-meta"><span class="experience-type">${type}</span><span class="experience-date">${date}</span></div><div class="experience-content"><h3>${place}</h3><strong>${role}</strong><p>${detail}</p></div><div class="experience-result">${result.map(item => `<span>${item}</span>`).join('')}</div></article>`).join('')}</div>
         </section>
 
         <section class="work-section" id="work">
           <div class="section-pad work-inner">
-            <div class="section-heading light"><span class="section-kicker">${copy.work.kicker}</span><h2>${copy.work.title}</h2></div>
+            <div class="section-heading"><h2>${copy.work.title}</h2></div>
             <div class="project-grid">
               ${copy.work.cards.map(card => `
                 <article class="project-card ${card.id}" data-reading-anchor="work-${card.id}">
@@ -600,17 +573,18 @@ function render() {
                   <div class="project-body">
                     <div class="project-title-row"><h3>${card.title}</h3><span>${card.titleEn}</span></div>
                     <p>${card.body}</p>
+                    <div class="project-stack">${card.stack}</div>
                     <div class="project-meta"><div class="project-results">${card.metric.map(item => `<span>${item}</span>`).join('')}</div><a class="content-link" href="${card.url}" target="_blank" rel="noopener noreferrer" aria-label="${copy.work.visit}: ${card.title}">${copy.work.visit}</a></div>
-                    <div class="project-tags">${card.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+
                   </div>
                 </article>`).join('')}
             </div>
-            <div class="lab-grid"><span class="lab-label">${copy.work.moreLabel}</span>${copy.work.more.map(([title, text], index) => `<div class="lab-item"><span class="lab-index">0${index + 3}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('')}</div>
+            <div class="lab-grid"><span class="lab-label">${copy.work.moreLabel}</span>${copy.work.more.map(([title, text]) => `<div class="lab-item"><h3>${title}</h3><p>${text}</p></div>`).join('')}</div>
           </div>
         </section>
 
         <section class="section-pad journey-section" id="education">
-          <div class="section-heading"><span class="section-kicker">${copy.journey.kicker}</span><h2>${copy.journey.title}</h2></div>
+          <div class="section-heading"><h2>${copy.journey.title}</h2></div>
           <div class="education-grid">${copy.journey.items.map(school => `
             <article class="education-card" data-reading-anchor="education-${school.id}">
               <div class="education-image"><img src="${school.image}" alt="${school.imageAlt}" loading="lazy" /></div>
@@ -623,11 +597,11 @@ function render() {
                 ${school.focus ? `<ul class="education-focus">${school.focus.map(item => `<li>${item}</li>`).join('')}</ul><p class="education-advisor">${school.advisor}</p><div class="education-achievements">${school.achievements.map(item => `<span>${item}</span>`).join('')}</div>` : ''}
               </div>
             </article>`).join('')}</div>
-          <div class="recognition-row"><h3>${lang === 'zh' ? '荣誉与成果' : 'Honors & awards'}</h3><div class="award-list">${[...copy.journey.awards, ...copy.journey.credentials[1].slice(1)].map(award => `<span>${award}</span>`).join('')}</div></div>
+          <div class="recognition-row"><h3>${lang === 'zh' ? '荣誉与成果' : 'Honors & awards'}</h3><ul class="award-list">${copy.journey.awards.map(award => `<li>${award}</li>`).join('')}</ul></div>
         </section>
 
         <section class="section-pad publications-section" id="research">
-          <div class="section-heading"><span class="section-kicker">05 / PUBLICATIONS</span><h2>${lang === 'zh' ? '论文发表' : 'Publications'}</h2></div>
+          <div class="section-heading"><h2>${lang === 'zh' ? '论文发表' : 'Publications'}</h2></div>
           <div class="preprint-list">${preprints.map(paper => `<article class="preprint-item" data-reading-anchor="preprint-${paper.id}">
             <div class="preprint-meta"><p>arXiv</p><span>${lang === 'zh' ? '预印本 · 共同作者' : 'Preprint · Co-author'}</span><time datetime="${paper.date}">${paper.date.replaceAll('-', '.')}</time></div>
             <div class="publication-copy"><h3 lang="en"><a href="${paper.url}" target="_blank" rel="noopener noreferrer">${paper.title}</a></h3><div class="publication-links"><a class="content-link" href="${paper.pdf}" target="_blank" rel="noopener noreferrer" type="application/pdf">${lang === 'zh' ? '阅读论文' : 'Read paper'}</a><a class="content-link" href="${paper.url}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? 'arXiv 摘要' : 'arXiv abstract'}</a></div></div>
@@ -640,13 +614,13 @@ function render() {
         </section>
 
         <section class="section-pad contact-section" id="contact">
-          <div class="contact-heading"><div class="section-heading"><span class="section-kicker">${copy.contact.kicker}</span><h2>${copy.contact.title}</h2></div><p class="contact-location">${contactIcon(locationIcon)}<span class="sr-only">${copy.contact.basedLabel}: </span>${copy.contact.location}</p></div>
+          <div class="contact-heading"><div class="section-heading"><h2>${copy.contact.title}</h2></div><p class="contact-location">${contactIcon(locationIcon)}<span class="sr-only">${copy.contact.basedLabel}: </span>${copy.contact.location}</p></div>
           <div class="contact-emails">
             ${[[copy.contact.emailLabel, 'tubinghao11103@163.com'], [copy.contact.emailAltLabel, copy.contact.emailAlt]].map(([label, email]) => `<div class="contact-email"><span class="contact-email-label">${contactIcon(envelopeIcon)}${label}</span><a class="contact-email-address" href="mailto:${email}">${email}</a></div>`).join('')}
           </div>
           <div class="contact-utilities">
             <div class="contact-github"><span>${contactIcon(githubIcon)}GitHub</span><a href="https://github.com/Bruce-778" target="_blank" rel="noopener noreferrer">github.com/Bruce-778</a></div>
-            <div class="resume-links" role="group" aria-label="${copy.contact.resumeLabel}"><a class="resume-view" href="./assets/bruce-tu-resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看中文简历（PDF，新标签页打开）' : 'View Chinese résumé (PDF, opens in a new tab)'}">${contactIcon(resumeIcon)}${copy.contact.resumeLink}</a><a class="contact-text-link" href="./assets/bruce-tu-resume.pdf" download="Binghao-Tu-Resume.pdf">${contactIcon(downloadIcon)}${lang === 'zh' ? '下载 PDF' : 'Download PDF'}</a></div>
+            <div class="resume-links" role="group" aria-label="${copy.contact.resumeLabel}"><a class="content-link" href="./assets/bruce-tu-resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看中文简历（PDF，新标签页打开）' : 'View Chinese résumé (PDF, opens in a new tab)'}">${contactIcon(resumeIcon)}${copy.contact.resumeLink}</a><a class="contact-text-link" href="./assets/bruce-tu-resume.pdf" download="Binghao-Tu-Resume.pdf">${contactIcon(downloadIcon)}${lang === 'zh' ? '下载 PDF' : 'Download PDF'}</a></div>
           </div>
         </section>
       </main>
