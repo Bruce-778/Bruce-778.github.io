@@ -23,7 +23,10 @@ const content = {
       title: 'Bruce Tu',
       alias: '屠炳豪',
       motto: 'Always be proud of yourself',
-      note: '香港城市大学 · 计算机与信息工程硕士在读',
+      education: [
+        ['香港城市大学', '计算机与信息工程硕士在读'],
+        ['浙江工业大学', '教育技术学本科', '优秀毕业生'],
+      ],
       primary: '查看作品',
       secondary: '查看简历',
       portraitAlt: '屠炳豪的肖像照片',
@@ -144,7 +147,10 @@ const content = {
       title: 'Binghao Tu',
       alias: '(Bruce)',
       motto: 'Always be proud of yourself',
-      note: 'MSc student at City University of Hong Kong',
+      education: [
+        ['MSc student at City University of Hong Kong'],
+        ['Zhejiang University of Technology', 'EdTech bachelor’s', 'Outstanding Graduate'],
+      ],
       primary: 'See selected work',
       secondary: 'View résumé',
       portraitAlt: 'Portrait of Binghao Tu, also known as Bruce',
@@ -286,7 +292,7 @@ const phrases = (items) => items.map(item => `<span class="text-unit">${item}</s
 function protectLineEndings() {
   const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-CN', { granularity: 'word' }) : null;
   const selectors = [
-    'h2', '.hero-motto', '.hero-note > span:last-child',
+    'h2', '.hero-motto',
     '.bt-profile-story p', '.gallery-caption h3', '.gallery-caption p',
     '.experience-content h3', '.experience-content strong', '.experience-content p',
     '.project-body > p', '.lab-item h3', '.lab-item p',
@@ -519,7 +525,9 @@ function render() {
           <div class="hero-copy">
             <h1><span>${copy.hero.title}</span> <small>${copy.hero.alias}</small></h1>
             <p class="hero-motto">${copy.hero.motto}</p>
-            <div class="hero-note"><span class="status-dot"></span><span>${copy.hero.note}</span></div>
+            <ul class="hero-education" aria-label="${copy.journey.title}">
+              ${copy.hero.education.map(parts => `<li><span>${parts.map((part, i) => `<span class="text-unit">${i ? '· ' : ''}${part}</span>`).join(' ')}</span></li>`).join('')}
+            </ul>
             <div class="hero-actions">
               <a class="button button-quiet" href="#work">${copy.hero.primary}</a>
               <a class="button button-quiet" href="./assets/bruce-tu-resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看简历（PDF，新标签页打开）' : 'View résumé (Chinese PDF, opens in a new tab)'}">${copy.hero.secondary}</a>
