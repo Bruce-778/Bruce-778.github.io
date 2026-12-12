@@ -41,11 +41,11 @@ The website serves WOFF2 files from `public/assets/fonts/`. These were downloade
 
 | Typeface | Use | Source and license |
 | --- | --- | --- |
-| Manrope | Latin headings, body text, numbers and controls | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope) · [OFL](public/assets/fonts/manrope-OFL.txt) |
-| Noto Sans SC | Chinese headings, body text and controls, subset for page copy | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc) · [OFL](public/assets/fonts/notosanssc-OFL.txt) |
-| Ma Shan Zheng | Chinese name, subset for 屠炳豪 | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/mashanzheng) · [OFL](public/assets/fonts/mashanzheng-OFL.txt) |
-| Allura | Wordmark and nickname, subset for Bruce | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/allura) · [OFL](public/assets/fonts/allura-OFL.txt) |
-| Newsreader | Motto, italic subset at optical size 26 and weight 430 | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/newsreader) · [OFL](public/assets/fonts/newsreader-OFL.txt) |
+| DM Sans | Latin body text, numbers and controls | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/dmsans) · [OFL](public/assets/fonts/dmsans-OFL.txt) |
+| EB Garamond | Name, English headings and italic motto (subset) | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/ebgaramond) · [OFL](public/assets/fonts/ebgaramond-OFL.txt) |
+| Noto Sans SC | Chinese body text and controls, subset for page copy | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc) · [OFL](public/assets/fonts/notosanssc-OFL.txt) |
+| Noto Serif SC | Subset for the Chinese name and headings | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notoserifsc) · [OFL](public/assets/fonts/notoserifsc-OFL.txt) |
+| Whisper | Bruce signature in the header and English introduction | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/whisper) · [OFL](public/assets/fonts/whisper-OFL.txt) |
 
 ## University marks
 

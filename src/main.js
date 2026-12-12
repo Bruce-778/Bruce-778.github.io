@@ -577,7 +577,7 @@ function render() {
       <div class="reading-progress" aria-hidden="true"></div>
       <header class="site-header">
         <div class="header-inner section-pad">
-          <a class="wordmark" href="#intro" aria-label="Bruce · ${copy.nav[0][1]}">Bruce</a>
+          <a class="wordmark" href="#intro" aria-label="Bruce · ${copy.nav[0][1]}"><span>Bruce</span></a>
           <button class="menu-toggle glass-button" type="button" aria-label="${lang === 'zh' ? '页面导航：首页' : 'Page navigation: Intro'}" aria-expanded="false" aria-controls="main-navigation">
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="menu-current">${copy.nav[0][1]}</span>
