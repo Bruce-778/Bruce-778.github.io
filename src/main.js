@@ -621,7 +621,7 @@ function render() {
               <div class="portrait-crop">
                 <img src="./assets/profile.jpg" alt="${copy.hero.portraitAlt}" width="1066" height="1600" fetchpriority="high" />
               </div>
-              <figcaption>${icon(locationIcon)}${copy.hero.location}</figcaption>
+              <figcaption>${copy.hero.location}</figcaption>
             </figure>
           </div>
         </section>

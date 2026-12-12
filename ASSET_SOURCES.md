@@ -41,8 +41,8 @@ The website serves WOFF2 files from `public/assets/fonts/`. These were downloade
 
 | Typeface | Use | Source and license |
 | --- | --- | --- |
-| DM Sans | Latin body text, numbers and controls | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/dmsans) · [OFL](public/assets/fonts/dmsans-OFL.txt) |
-| EB Garamond | Bruce wordmark, name, English headings and italic motto | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/ebgaramond) · [OFL](public/assets/fonts/ebgaramond-OFL.txt) |
+| Instrument Sans | Latin body text, numbers and controls | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/instrumentsans) · [OFL](public/assets/fonts/instrumentsans-OFL.txt) |
+| Playfair Display | Bruce wordmark, name, English headings and italic motto | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/playfairdisplay) · [OFL](public/assets/fonts/playfairdisplay-OFL.txt) |
 | Noto Sans SC | Chinese body text and controls, subset for page copy | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc) · [OFL](public/assets/fonts/notosanssc-OFL.txt) |
 | Noto Serif SC | Subset for the Chinese name and headings | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notoserifsc) · [OFL](public/assets/fonts/notoserifsc-OFL.txt) |
 
