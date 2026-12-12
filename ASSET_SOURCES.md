@@ -11,7 +11,7 @@ The page uses the owner's portrait, actual product screenshots, campus photograp
 | `public/assets/conferences/emnlp-2025-official-hero.webp` | [EMNLP 2025 official homepage](https://2025.emnlp.org/) · [Official background photograph](https://2025.emnlp.org/assets/images/suzhou_city/emnlp_2025_background.jpg) · [30th anniversary logo](https://2025.emnlp.org/assets/images/logos/30thLogo.svg) | The official homepage's promotional hero, captured at its native narrow-screen layout: 30th anniversary mark, conference title, dates, and Suzhou skyline. Rendered from a locally archived copy of the official HTML, CSS, and original assets because the remote browser connection timed out; the hero's design and text were not modified. Only the navigation and content outside the hero are excluded. Captured as 420 × 570 and converted losslessly to WebP. The original “Photo by 4045 from Getty Images” credit remains visible. Conference design: EMNLP / ACL; photograph: 4045 / Getty Images, as credited by the official site. |
 | `public/assets/conferences/citers-2025.webp` | [CITERS 2025](https://citers2025.cite.hku.hk/) · [Official conference poster](https://citers2025.cite.hku.hk/wp-content/uploads/citers2025_poster.jpg) | Complete official symposium poster, “Touching Hearts and Inspiring Minds with Emerging Digital Technologies.” Converted to WebP without changing its design. Source: Centre for Information Technology in Education, The University of Hong Kong. |
 
-Each cover is presented beside its corresponding publication. Desktop cards use two columns and equal-height artwork, retaining each image's original aspect ratio without padded landscape frames. On phones, the full-sized cover sits above its paper title. Clicking it opens an in-page preview with links to the official source and the author's paper. The images identify the conferences; they are not represented as photographs of the owner's attendance or as original artwork. Rights remain with their respective owners.
+Each cover is presented beside its corresponding publication. Desktop cards use two columns and equal-height artwork, retaining each image's original aspect ratio without padded landscape frames. On phones, covers sit beside their titles in a single list. Selecting a cover opens a larger preview with links to the official source and the author's paper. The images identify the conferences; they are not represented as photographs of the owner's attendance or as original artwork. Rights remain with their respective owners.
 
 ## Existing assets retained
 
@@ -22,10 +22,24 @@ Each cover is presented beside its corresponding publication. Desktop cards use 
 
 The older `public/assets/papers/` figure files are retained in the repository for history but are not referenced by the page or carousel.
 
-## UI icons — updated 2026-11-12
+## UI icons
 
-The regular-weight SVG icons in `src/icons/` are unmodified assets from [Phosphor Icons](https://github.com/phosphor-icons/core), pinned to commit `2b75f3ad12b420c9504ef05df8d2564a28f8500e`: envelope-simple, github-logo, file-text, download-simple, map-pin, and medal. Contact icons are displayed at 18px using the site's existing blue accent; the GCCCE 2025 nomination badge uses a 17px medal in sage green. The upstream MIT license is retained in `src/icons/LICENSE`. No external icon runtime or font is loaded.
+All regular-weight SVGs in `src/icons/` come from [Phosphor Icons](https://github.com/phosphor-icons/core/tree/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/regular). The artwork is unchanged. The MIT license is retained in `src/icons/LICENSE`.
 
+- Navigation, contact and project links use translate, github-logo, envelope-simple, file-text, download-simple, map-pin and squares-four.
+- Honors and the GCCCE 2025 nomination use medal.
+- The cover viewer uses magnifying-glass-plus, caret-left, caret-right and x.
+
+## Local fonts
+
+The website serves WOFF2 files from `public/assets/fonts/`. These were downloaded through the [Google Fonts CSS API](https://developers.google.com/fonts/docs/css2). Each family has a copy of its SIL Open Font License in that directory.
+
+| Typeface | Use | Source and license |
+| --- | --- | --- |
+| DM Sans | Latin body text, numbers and controls | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/dmsans) · [OFL](public/assets/fonts/dmsans-OFL.txt) |
+| EB Garamond | Name, English headings and italic motto | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/ebgaramond) · [OFL](public/assets/fonts/ebgaramond-OFL.txt) |
+| Noto Sans SC | Chinese body text and controls, subset for page copy | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc) · [OFL](public/assets/fonts/notosanssc-OFL.txt) |
+| Noto Serif SC | Subset for the Chinese name and headings | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notoserifsc) · [OFL](public/assets/fonts/notoserifsc-OFL.txt) |
 
 ## University marks
 

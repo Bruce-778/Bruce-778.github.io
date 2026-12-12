@@ -5,8 +5,16 @@ import resumeIcon from './icons/file-text.svg?raw';
 import downloadIcon from './icons/download-simple.svg?raw';
 import locationIcon from './icons/map-pin.svg?raw';
 import medalIcon from './icons/medal.svg?raw';
+import projectsIcon from './icons/squares-four.svg?raw';
+import translateIcon from './icons/translate.svg?raw';
+import zoomIcon from './icons/magnifying-glass-plus.svg?raw';
+import previousIcon from './icons/caret-left.svg?raw';
+import nextIcon from './icons/caret-right.svg?raw';
+import closeIcon from './icons/x.svg?raw';
 
-const contactIcon = svg => `<span class="contact-icon" aria-hidden="true">${svg}</span>`;
+const icon = svg => `<span class="icon" aria-hidden="true">${svg}</span>`;
+const resumePath = './assets/bruce-tu-resume.pdf';
+const githubProfile = 'https://github.com/Bruce-778';
 
 const universityMarks = {
   pku: 'pku.png',
@@ -36,8 +44,8 @@ const content = {
       alias: '屠炳豪',
       motto: 'Always be proud of yourself',
       education: [
-        ['香港城市大学', '计算机与信息工程硕士在读'],
-        ['浙江工业大学', '教育技术学本科', '优秀毕业生'],
+        ['cityu', '香港城市大学', '计算机与信息工程硕士在读'],
+        ['zjut', '浙江工业大学', '教育技术学本科', '优秀毕业生'],
       ],
       primary: '查看作品',
       secondary: '查看简历',
@@ -46,20 +54,18 @@ const content = {
     },
     about: {
       title: '关于我',
-      body: '我本科就读于浙江工业大学教育技术学专业。',
-      body2: '现在研究人机交互，也独立开发旅行产品。',
+      body: '我研究人机交互与 AI 辅助学习。',
+      body2: '我也独立开发了两款日本旅行工具。',
       metrics: [
         { value: 2800, suffix: '+', label: '独立访客' },
         { value: 100, suffix: '+', label: '有效咨询' },
         { value: 40, suffix: '%', label: '咨询到下单转化' },
-        { value: 4, suffix: '', label: '软件著作权' },
       ],
-      metricsNote: '前三项为 Xiooh Travel 项目数据',
       galleryLabel: '学习、项目与论文',
       gallery: [
         { label: '校园', title: '香港城市大学', detail: '计算机与信息工程硕士在读', image: 'cityu-campus.jpg', alt: '香港城市大学校园实景', kind: 'photo', url: '#education', link: '学习经历' },
         { label: '项目', title: 'Xiooh Travel', detail: '独立开发的日本机场接送平台', image: 'xioohtravel.png', alt: 'Xiooh Travel 已上线网站的首页截图', kind: 'screen', url: 'https://xioohtravel.com/', link: '访问网站' },
-        { label: '会议', title: 'ICIC 2026', detail: 'CogniLoad 研究收录于会议论文集', image: 'conferences/icic-2026.webp', alt: 'ICIC 2026 会议论文集第七卷官方封面', kind: 'cover', url: '#research', link: '论文发表' },
+        { label: '会议', title: 'ICIC 2026', detail: '大模型认知负荷研究', image: 'conferences/icic-2026.webp', alt: 'ICIC 2026 会议论文集第七卷官方封面', kind: 'cover', url: '#paper-icic', link: '查看论文' },
       ],
     },
     experience: {
@@ -78,8 +84,8 @@ const content = {
         {
           id: 'travel',
           title: 'Xiooh Travel',
-          titleEn: '日本机场接送服务',
-          body: '独立完成需求、交互与开发，覆盖预订和订单查询。',
+          subtitle: '日本机场接送服务',
+          body: '独立设计并开发预订和订单查询功能',
           metric: ['150+ 订单', '¥12 万+ GMV'],
           image: './assets/xioohtravel.png',
           url: 'https://xioohtravel.com/',
@@ -89,8 +95,8 @@ const content = {
         {
           id: 'planner',
           title: 'XioohPlanner',
-          titleEn: 'AI 日本旅行规划',
-          body: '根据目的地、预算与偏好生成行程，支持多城市规划。',
+          subtitle: 'AI 日本旅行规划',
+          body: '按目的地、预算和偏好生成旅行路线',
           metric: ['多城市规划', '行程分享'],
           image: './assets/xioohplanner.png',
           url: 'https://xioohplanner.vercel.app/',
@@ -100,8 +106,8 @@ const content = {
       ],
       moreLabel: '相关项目与研究',
       more: [
-        ['知识图谱与协作学习', '2024 国家级大创项目主持人，研究知识图谱与协作问题解决。'],
-        ['多模态智能体与协同创作', '2025 国家级大创项目主持人，研究人机协同文本创作。'],
+        ['知识图谱与协作问题解决', '2024 年国家级大创项目主持人'],
+        ['多模态智能体与人机协同写作', '2025 年国家级大创项目主持人'],
       ],
     },
     journey: {
@@ -109,7 +115,7 @@ const content = {
       items: [
         {
           id: 'cityu', date: '2026.09 — 2027.06', name: ['香港城市大学'],
-          degree: '硕士', faculty: '工程学院', status: '在读 · 预计 2027 毕业',
+          degree: '硕士', faculty: '工程学院', status: '在读',
           program: ['计算机与信息工程'],
           programEn: ['MSc Computer and', 'Information Engineering'],
           image: './assets/cityu-campus.jpg', imageAlt: '香港城市大学校园',
@@ -119,15 +125,9 @@ const content = {
           degree: '本科', faculty: '教育学院',
           program: ['教育技术学（师范）'],
           focus: ['智能体构建与设计', '人机交互', '数据分析'],
-          advisor: '导师：许玮', achievements: ['专业排名第 4', '优秀毕业生', '奖学金'],
+          advisor: '导师：许玮', achievements: ['专业排名第 4', '优秀毕业生'],
           image: './assets/zjut-campus.jpg', imageAlt: '浙江工业大学校园',
         },
-      ],
-      papers: [
-        ['Do Large Language Models Suffer from Cognitive Overload?', 'ICIC 2026 · 第一作者'],
-        ['新课标视域下信息科技课程游戏化教学模式设计与应用', 'GCCCE 2025 · 第一作者'],
-        ['Educator-role Moral and Normative Large Language Models Profiling', 'EMNLP 2025 · 共同作者'],
-        ['Cultivating Collaborative Problem-Solving Skills in the Era of Human-AI Interaction', 'CITERS 2025 · 第一作者'],
       ],
       awards: ['浙江工业大学优秀毕业生', '浙江工业大学二等奖学金', '浙江工业大学创新奖学金', 'NECCS 三等奖', '浙江省大学生金融创新大赛金奖', '全国大学生数学竞赛二等奖', '优秀本科毕业论文', '4 项软件著作权'],
     },
@@ -160,50 +160,48 @@ const content = {
       alias: '(Bruce)',
       motto: 'Always be proud of yourself',
       education: [
-        ['MSc student at City University of Hong Kong'],
-        ['Zhejiang University of Technology', 'EdTech bachelor’s', 'Outstanding Graduate'],
+        ['cityu', 'City University of Hong Kong', 'MSc in Computer and Information Engineering'],
+        ['zjut', 'Zhejiang University of Technology', 'Bachelor’s in Educational Technology', 'Outstanding Graduate'],
       ],
-      primary: 'See selected work',
+      primary: 'View projects',
       secondary: 'View résumé',
       portraitAlt: 'Portrait of Binghao Tu, also known as Bruce',
       location: 'Hangzhou / Ningbo',
     },
     about: {
       title: 'About me',
-      body: 'I studied educational technology at Zhejiang University of Technology.',
-      body2: 'I now study human–computer interaction and build travel tools.',
+      body: 'I study how people learn with AI.',
+      body2: 'I built two travel tools for visitors to Japan.',
       metrics: [
         { value: 2800, suffix: '+', label: 'Unique visitors' },
         { value: 100, suffix: '+', label: 'Qualified leads' },
-        { value: 40, suffix: '%', label: 'Conversion' },
-        { value: 4, suffix: '', label: 'Copyrights' },
+        { value: 40, suffix: '%', label: 'Booking rate' },
       ],
-      metricsNote: 'First three metrics: Xiooh Travel project results',
       galleryLabel: 'Education, projects, and publications',
       gallery: [
-        { label: 'Campus', title: 'City University of Hong Kong', detail: 'MSc Computer and Information Engineering', image: 'cityu-campus.jpg', alt: 'Photograph of the City University of Hong Kong campus', kind: 'photo', url: '#education', link: 'Education' },
-        { label: 'Project', title: 'Xiooh Travel', detail: 'A Japan airport transfer platform I built', image: 'xioohtravel.png', alt: 'Homepage screenshot of the live Xiooh Travel website', kind: 'screen', url: 'https://xioohtravel.com/', link: 'Visit website' },
-        { label: 'Papers', title: 'ICIC 2026', detail: 'Conference proceedings featuring CogniLoad', image: 'conferences/icic-2026.webp', alt: 'Official cover of the ICIC 2026 proceedings, Part VII', kind: 'cover', url: '#research', link: 'Publications' },
+        { label: 'Campus', title: 'City University of Hong Kong', detail: 'MSc in Computer and Information Engineering', image: 'cityu-campus.jpg', alt: 'Photograph of the City University of Hong Kong campus', kind: 'photo', url: '#education', link: 'Education' },
+        { label: 'Project', title: 'Xiooh Travel', detail: 'Airport transfers in Japan', image: 'xioohtravel.png', alt: 'Homepage screenshot of the live Xiooh Travel website', kind: 'screen', url: 'https://xioohtravel.com/', link: 'Visit website' },
+        { label: 'Papers', title: 'ICIC 2026', detail: 'Cognitive overload in LLMs', image: 'conferences/icic-2026.webp', alt: 'Official cover of the ICIC 2026 proceedings, Part VII', kind: 'cover', url: '#paper-icic', link: 'View paper' },
       ],
     },
     experience: {
       title: 'Work experience',
       items: [
-        ['xiooh', 'Internship', 'Aug 2023 — Apr 2024', 'Xiooh Travel', 'Product & Customer Service', 'Improved ride services and customer conversion', ['70+ daily orders', '60% upsell conversion']],
+        ['xiooh', 'Internship', 'Aug 2023 — Apr 2024', 'Xiooh Travel', 'Product & Customer Service', 'Improved ride services and customer conversion', ['70+ orders/day', '60% upsell rate']],
         ['zhengzhi', 'Internship', 'Apr — May 2025', 'Zhengzhi Intelligent Information Technology', 'Data Annotator', 'Reviewed educational texts and reduced rework by 30%', ['120+ texts', '85%+ pass rate']],
-        ['ecnu', 'Research intern', 'Aug 2025', 'East China Normal University', 'Research Intern · Intelligent Education', 'Studied K–12 learning and supported agent design', ['Learning research', 'Agent design']],
-        ['pku', 'Research', 'Feb — Apr 2026', 'Peking University', 'Complex Learning & Agent Collaboration', 'Cleaned, analysed, and visualised eye-tracking data', ['40 students', '3,500+ records']],
+        ['ecnu', 'Research intern', 'Aug 2025', 'East China Normal University', 'School of Intelligent Education', 'Studied K–12 learning and helped design AI agents', ['Learning research', 'Agent design']],
+        ['pku', 'Research', 'Feb — Apr 2026', 'Peking University', 'AI collaboration in complex learning', 'Cleaned, analysed and visualised eye-tracking data', ['40 students', '3,500+ records']],
       ],
     },
     work: {
       title: 'Projects',
-      visit: 'Visit website',
+      visit: 'Visit site',
       cards: [
         {
           id: 'travel',
           title: 'Xiooh Travel',
-          titleEn: 'Japan airport transfers',
-          body: 'Designed and built the booking flow and order lookup.',
+          subtitle: 'Airport transfers',
+          body: 'Designed and built booking and order lookup for trips in Japan.',
           metric: ['150+ orders', '¥120k+ GMV'],
           image: './assets/xioohtravel.png',
           url: 'https://xioohtravel.com/',
@@ -213,19 +211,19 @@ const content = {
         {
           id: 'planner',
           title: 'XioohPlanner',
-          titleEn: 'AI Japan trip planner',
-          body: 'Multi-city itineraries tailored to destinations, budget, and preferences.',
-          metric: ['Multi-city routes', 'Shareable itineraries'],
+          subtitle: 'AI trip planner',
+          body: 'Built a Japan trip planner tailored to budgets and preferences.',
+          metric: ['Multi-city routes', 'Trip sharing'],
           image: './assets/xioohplanner.png',
           url: 'https://xioohplanner.vercel.app/',
           stack: 'Vercel / Maps',
           alt: 'XioohPlanner website screenshot',
         },
       ],
-      moreLabel: 'RELATED WORK',
+      moreLabel: 'Related research',
       more: [
-        ['Knowledge graphs & learning', 'Led a 2024 national innovation project on collaborative problem-solving.'],
-        ['Multimodal agents & writing', 'Led a 2025 national innovation project on human–AI collaborative writing.'],
+        ['Knowledge graphs for collaborative problem solving', 'Project lead, 2024 National Innovation Program'],
+        ['Writing with multimodal AI agents', 'Project lead, 2025 National Innovation Program'],
       ],
     },
     journey: {
@@ -233,7 +231,7 @@ const content = {
       items: [
         {
           id: 'cityu', date: 'Sep 2026 — Jun 2027', name: ['City University', 'of Hong Kong'],
-          degree: 'MSc', faculty: 'College of Engineering', status: 'Current · Expected 2027',
+          degree: 'MSc', faculty: 'College of Engineering', status: 'In progress',
           program: ['Computer and', 'Information Engineering'],
           image: './assets/cityu-campus.jpg', imageAlt: 'City University of Hong Kong campus',
         },
@@ -241,16 +239,10 @@ const content = {
           id: 'zjut', date: 'Sep 2022 — Jun 2026', name: ['Zhejiang University', 'of Technology'],
           degree: 'Bachelor’s', faculty: 'School of Education',
           program: ['Educational Technology'],
-          focus: ['Agent building & design', 'Human–computer interaction', 'Data analysis'],
-          advisor: 'Advisor: Xu Wei', achievements: ['Ranked 4th', 'Outstanding graduate', 'Scholarships'],
+          focus: ['Human–computer interaction', 'AI agent design', 'Data analysis'],
+          advisor: 'Advisor: Xu Wei', achievements: ['Ranked 4th', 'Outstanding graduate'],
           image: './assets/zjut-campus.jpg', imageAlt: 'Zhejiang University of Technology campus',
         },
-      ],
-      papers: [
-        ['Do Large Language Models Suffer from Cognitive Overload?', 'ICIC 2026 · First author'],
-        ['Gamified Teaching Models for Information Technology under the New Curriculum', 'GCCCE 2025 · First author'],
-        ['Educator-role Moral and Normative Large Language Models Profiling', 'EMNLP 2025 · Co-author'],
-        ['Cultivating Collaborative Problem-Solving Skills in the Era of Human-AI Interaction', 'CITERS 2025 · First author'],
       ],
       awards: ['Outstanding Graduate, ZJUT', 'ZJUT Second-class Scholarship', 'ZJUT Innovation Scholarship', 'NECCS Third Prize', 'Zhejiang Financial Innovation Gold Award', 'National Mathematics Contest Second Prize', 'Outstanding undergraduate thesis', '4 software copyrights'],
     },
@@ -265,18 +257,54 @@ const content = {
       resumeLink: 'View résumé',
     },
     footer: '© 2026 Binghao Tu (Bruce)',
-    toggle: '中',
-    ariaToggle: '切换到中文',
+    toggle: '中文',
+    ariaToggle: 'Switch to Chinese',
   },
 };
 
-// Official conference covers are separate from the links to the author's papers.
+// Keep the bilingual title, authorship, cover and links together when papers are reordered.
+const authorship = {
+  first: { zh: '第一作者', en: 'First author' },
+  co: { zh: '共同作者', en: 'Co-author' },
+};
+
 const publications = [
-  { venue: 'ICIC 2026', image: 'icic-2026.webp', url: 'https://link.springer.com/chapter/10.1007/978-981-92-3557-5_2', source: 'https://link.springer.com/book/10.1007/978-981-92-3557-5', alt: { zh: 'ICIC 2026 会议论文集第七卷官方封面', en: 'Official ICIC 2026 proceedings cover, Part VII' } },
-  { venue: 'GCCCE 2025', image: 'gccce-2025.webp', url: 'https://gccce2025.jiangnan.edu.cn/dfiles/18334/doc/pdf/jiaoshi.pdf#page=311', source: 'https://gccce2025.jiangnan.edu.cn/dfiles/18334/doc/pdf/jiaoshi.pdf#page=1', award: 'Best Paper Nomination Award', alt: { zh: 'GCCCE 2025 教师论坛论文集官方封面', en: 'Official GCCCE 2025 Teacher Forum proceedings cover' } },
-  { venue: 'EMNLP 2025', image: 'emnlp-2025-official-hero.webp', url: 'https://aclanthology.org/2025.emnlp-main.42/', source: 'https://2025.emnlp.org/', alt: { zh: 'EMNLP 2025 官网宣传主视觉：30 周年标识与苏州夜景', en: 'EMNLP 2025 official website hero with the 30th anniversary logo and Suzhou skyline' } },
-  { venue: 'CITERS 2025', image: 'citers-2025.webp', url: 'https://citers2025.cite.hku.hk/wp-content/uploads/Conference_Proceedings_of_CITERS_2025.pdf#page=73', source: 'https://citers2025.cite.hku.hk/', alt: { zh: 'CITERS 2025 官方会议封面', en: 'Official CITERS 2025 conference cover' } },
+  {
+    id: 'icic', venue: 'ICIC 2026', role: 'first',
+    title: 'Do Large Language Models Suffer from Cognitive Overload?',
+    image: 'icic-2026.webp',
+    alt: { zh: 'ICIC 2026 会议论文集第七卷官方封面', en: 'Official ICIC 2026 proceedings cover, Part VII' },
+    url: 'https://link.springer.com/chapter/10.1007/978-981-92-3557-5_2',
+    source: 'https://link.springer.com/book/10.1007/978-981-92-3557-5',
+  },
+  {
+    id: 'gccce', venue: 'GCCCE 2025', role: 'first',
+    title: 'Gamified Teaching Models for Information Technology under the New Curriculum',
+    titleZh: '新课标视域下信息科技课程游戏化教学模式设计与应用',
+    award: 'Best Paper Nomination Award',
+    image: 'gccce-2025.webp',
+    alt: { zh: 'GCCCE 2025 教师论坛论文集官方封面', en: 'Official GCCCE 2025 Teacher Forum proceedings cover' },
+    url: 'https://gccce2025.jiangnan.edu.cn/dfiles/18334/doc/pdf/jiaoshi.pdf#page=311',
+    source: 'https://gccce2025.jiangnan.edu.cn/dfiles/18334/doc/pdf/jiaoshi.pdf#page=1',
+  },
+  {
+    id: 'emnlp', venue: 'EMNLP 2025', role: 'co',
+    title: 'Educator-role Moral and Normative Large Language Models Profiling',
+    image: 'emnlp-2025-official-hero.webp',
+    alt: { zh: 'EMNLP 2025 官网宣传主视觉：30 周年标识与苏州夜景', en: 'EMNLP 2025 official website hero with the 30th anniversary logo and Suzhou skyline' },
+    url: 'https://aclanthology.org/2025.emnlp-main.42/',
+    source: 'https://2025.emnlp.org/',
+  },
+  {
+    id: 'citers', venue: 'CITERS 2025', role: 'first',
+    title: 'Cultivating Collaborative Problem-Solving Skills in the Era of Human-AI Interaction',
+    image: 'citers-2025.webp',
+    alt: { zh: 'CITERS 2025 官方会议封面', en: 'Official CITERS 2025 conference cover' },
+    url: 'https://citers2025.cite.hku.hk/wp-content/uploads/Conference_Proceedings_of_CITERS_2025.pdf#page=73',
+    source: 'https://citers2025.cite.hku.hk/',
+  },
 ];
+const publicationTitle = paper => lang === 'zh' && paper.titleZh ? paper.titleZh : paper.title;
 
 // Preprints have no conference artwork or acceptance implied by their presentation.
 const preprints = [
@@ -294,7 +322,6 @@ try { savedLanguage = localStorage.getItem('bruce-lang'); } catch { /* Storage i
 const requestedLanguage = new URLSearchParams(location.search).get('lang');
 let lang = ['zh', 'en'].includes(requestedLanguage) ? requestedLanguage : savedLanguage === 'en' ? 'en' : 'zh';
 let cleanupView = [];
-let countersSeen = false;
 let galleryIndex = 0;
 
 const app = document.querySelector('#app');
@@ -307,7 +334,7 @@ function protectLineEndings() {
     'h2', '.hero-motto',
     '.bt-profile-story p', '.gallery-caption h3', '.gallery-caption p',
     '.experience-content h3', '.experience-content strong', '.experience-detail',
-    '.project-body > p', '.lab-item h3', '.lab-item p',
+    '.project-body > p', '.lab-item h4', '.lab-item p',
     '.publication-copy h3 a',
     '.award-list > li', '.site-footer > span:first-child',
   ].join(',');
@@ -333,13 +360,34 @@ function protectLineEndings() {
     }
     if (!tail) return;
     const prefix = text.slice(0, -tail.length);
-    // Keep prose as a continuous text node for natural spacing and screen readers.
-    const nodes = [document.createTextNode(prefix)];
-    const unit = document.createElement('span');
-    unit.className = 'text-tail';
-    unit.textContent = tail;
-    element.replaceChildren(...nodes, unit);
+    // Preserve spelling when keeping hyphenated terms together on small screens.
+    const unit = phrase => {
+      const span = document.createElement('span');
+      span.className = 'text-unit';
+      span.textContent = phrase;
+      return span;
+    };
+    const parts = prefix.split(/(\b[A-Za-z]+(?:-[A-Za-z]+)+\b)/);
+    element.replaceChildren(...parts.map((part, i) => i % 2 ? unit(part) : part), unit(tail));
   });
+}
+
+// Leave vertical panning and pinch zoom to the browser.
+function onSwipe(surface, moveBy) {
+  let start;
+  surface.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button, a')) return;
+    start = { x: event.clientX, y: event.clientY };
+    surface.setPointerCapture(event.pointerId);
+  });
+  surface.addEventListener('pointerup', event => {
+    if (!start || !event.isPrimary) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) moveBy(dx < 0 ? 1 : -1);
+  });
+  surface.addEventListener('lostpointercapture', () => { start = null; });
 }
 
 function setupGallery(copy) {
@@ -357,7 +405,10 @@ function setupGallery(copy) {
     selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === galleryIndex)));
     if (announce) status.textContent = `${galleryIndex + 1} / ${slides.length} · ${copy.gallery[galleryIndex].title}`;
   };
-  selectors.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  selectors.forEach((button, i) => button.addEventListener('click', () => {
+    button.focus({ preventScroll: true });
+    show(i);
+  }));
   gallery.querySelector('.gallery-selectors').addEventListener('keydown', event => {
     const target = { ArrowLeft: galleryIndex - 1, ArrowRight: galleryIndex + 1, Home: 0, End: slides.length - 1 }[event.key];
     if (target === undefined) return;
@@ -365,68 +416,8 @@ function setupGallery(copy) {
     show(target);
     selectors[galleryIndex].focus({ preventScroll: true });
   });
-  const stage = gallery.querySelector('.gallery-stage');
-  let start = null;
-  stage.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.target.closest('button, a')) return;
-    start = { x: event.clientX, y: event.clientY };
-    stage.setPointerCapture(event.pointerId);
-  });
-  stage.addEventListener('pointerup', event => {
-    if (!start) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) show(galleryIndex + (dx < 0 ? 1 : -1));
-    start = null;
-  });
-  stage.addEventListener('pointercancel', () => { start = null; });
+  onSwipe(gallery.querySelector('.gallery-stage'), direction => show(galleryIndex + direction));
   show(galleryIndex, false);
-}
-
-function animateCounters() {
-  const counters = document.querySelectorAll('[data-counter]');
-  if (countersSeen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const frames = new Set();
-  const run = (element) => {
-    const target = Number(element.dataset.target || 0);
-    const suffix = element.dataset.suffix || '';
-    const start = performance.now();
-    const duration = 1250;
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = `${Math.round(target * eased).toLocaleString('en-US')}${suffix}`;
-      if (progress < 1) schedule();
-    };
-    const schedule = () => {
-      const frame = requestAnimationFrame(now => {
-        frames.delete(frame);
-        tick(now);
-      });
-      frames.add(frame);
-    };
-    schedule();
-  };
-
-  if (!('IntersectionObserver' in window)) {
-    counters.forEach((counter) => {
-      counter.textContent = `${Number(counter.dataset.target || 0).toLocaleString()}${counter.dataset.suffix || ''}`;
-    });
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some(entry => entry.isIntersecting)) {
-      countersSeen = true;
-      counters.forEach(run);
-      observer.disconnect();
-    }
-  }, { threshold: 0.35 });
-  observer.observe(document.querySelector('.bt-profile-metrics'));
-  cleanupView.push(() => {
-    observer.disconnect();
-    frames.forEach(cancelAnimationFrame);
-  });
 }
 
 function setupActiveNavigation() {
@@ -437,7 +428,10 @@ function setupActiveNavigation() {
   const sections = links
     .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
     .filter(Boolean);
+  let activeId;
   const setActive = (id) => {
+    if (activeId === id) return;
+    activeId = id;
     links.forEach((link) => {
       const active = link.getAttribute('href') === `#${id}`;
       link.classList.toggle('is-active', active);
@@ -460,7 +454,8 @@ function setupActiveNavigation() {
       setActive(sections.at(-1).id);
       return;
     }
-    const active = sections.filter(section => section.getBoundingClientRect().top <= 150).at(-1);
+    const threshold = Math.min(150, window.innerHeight * .3);
+    const active = sections.filter(section => section.getBoundingClientRect().top <= threshold).at(-1);
     setActive(active?.id || 'intro');
   };
   const onScroll = () => {
@@ -476,7 +471,7 @@ function setupActiveNavigation() {
   });
 }
 
-function setupCoverPreview(copy) {
+function setupCoverPreview() {
   const dialog = document.querySelector('.cover-dialog');
   let selected = 0;
   let trigger;
@@ -487,7 +482,9 @@ function setupCoverPreview(copy) {
     const image = dialog.querySelector('img');
     image.src = `./assets/conferences/${paper.image}`;
     image.alt = paper.alt[lang];
-    dialog.querySelector('.cover-description').textContent = copy.journey.papers[selected][0];
+    const description = dialog.querySelector('.cover-description');
+    description.textContent = publicationTitle(paper);
+    description.lang = lang === 'zh' && paper.titleZh ? 'zh-CN' : 'en';
     dialog.querySelector('.cover-count').textContent = `${selected + 1} / ${publications.length}`;
     dialog.querySelector('[data-cover-source]').href = paper.source;
     dialog.querySelector('[data-cover-paper]').href = paper.url;
@@ -495,21 +492,31 @@ function setupCoverPreview(copy) {
   document.querySelectorAll('[data-cover-index]').forEach(button => button.addEventListener('click', () => {
     trigger = button;
     show(Number(button.dataset.coverIndex));
+    document.documentElement.style.setProperty('--scrollbar-gap', `${window.innerWidth - document.documentElement.clientWidth}px`);
     dialog.showModal();
+    dialog.querySelector('.cover-close').focus({ preventScroll: true });
     document.documentElement.classList.add('has-dialog');
   }));
   dialog.querySelectorAll('[data-cover-step]').forEach(button => button.addEventListener('click', () => show(selected + Number(button.dataset.coverStep))));
-  dialog.addEventListener('keydown', event => {
+  onSwipe(dialog.querySelector('.cover-art'), direction => show(selected + direction));
+  const handleKey = event => {
+    if (!dialog.open || event.metaKey || event.altKey || event.ctrlKey) return;
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     show(selected + (event.key === 'ArrowRight' ? 1 : -1));
-  });
+  };
+  document.addEventListener('keydown', handleKey);
+  cleanupView.push(() => document.removeEventListener('keydown', handleKey));
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => {
+  const unlockPage = () => {
     document.documentElement.classList.remove('has-dialog');
+    document.documentElement.style.removeProperty('--scrollbar-gap');
+  };
+  dialog.addEventListener('close', () => {
+    unlockPage();
     trigger?.focus({ preventScroll: true });
   });
-  cleanupView.push(() => document.documentElement.classList.remove('has-dialog'));
+  cleanupView.push(unlockPage);
 }
 
 function render() {
@@ -522,36 +529,52 @@ function render() {
     <div class="site-shell">
       <a class="skip-link" href="#main-content">${lang === 'zh' ? '跳至正文' : 'Skip to content'}</a>
       <div class="reading-progress" aria-hidden="true"></div>
-      <div class="ambient ambient-one"></div>
-      <div class="ambient ambient-two"></div>
       <header class="site-header">
-        <button class="menu-toggle" type="button" aria-label="${lang === 'zh' ? '页面导航：首页' : 'Page navigation: Intro'}" aria-expanded="false" aria-controls="main-navigation"><span class="menu-icon" aria-hidden="true"></span><span class="menu-current">${copy.nav[0][1]}</span></button>
-        <nav class="site-nav" id="main-navigation" aria-label="${lang === 'zh' ? '页面导航' : 'Page navigation'}">
-          ${copy.nav.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}
-        </nav>
-        <button class="lang-toggle" type="button" aria-label="${copy.ariaToggle}" title="${copy.ariaToggle}">${copy.toggle}</button>
+        <div class="header-inner section-pad">
+          <a class="wordmark" href="#intro" aria-label="Binghao Tu · ${copy.nav[0][1]}">BT<span>.</span></a>
+          <button class="menu-toggle" type="button" aria-label="${lang === 'zh' ? '页面导航：首页' : 'Page navigation: Intro'}" aria-expanded="false" aria-controls="main-navigation">
+            <span class="menu-icon" aria-hidden="true"></span>
+            <span class="menu-current">${copy.nav[0][1]}</span>
+          </button>
+          <nav class="site-nav" id="main-navigation" aria-label="${lang === 'zh' ? '页面导航' : 'Page navigation'}">
+            ${copy.nav.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}
+          </nav>
+          <div class="header-actions">
+            <a class="header-github" href="${githubProfile}" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Bruce-778">${icon(githubIcon)}</a>
+            <button class="lang-toggle" type="button" aria-label="${copy.ariaToggle}" title="${copy.ariaToggle}">
+              ${icon(translateIcon)}${copy.toggle}
+            </button>
+          </div>
+        </div>
       </header>
 
       <main id="main-content" tabindex="-1">
-        <section class="hero section-pad" id="intro">
-          <div class="hero-copy">
-            <h1><span>${copy.hero.title}</span> <small>${copy.hero.alias}</small></h1>
-            <p class="hero-motto">${copy.hero.motto}</p>
-            <ul class="hero-education" aria-label="${copy.journey.title}">
-              ${copy.hero.education.map(parts => `<li><span>${parts.map((part, i) => `<span class="text-unit">${i ? '· ' : ''}${part}</span>`).join(' ')}</span></li>`).join('')}
-            </ul>
-            <div class="hero-actions">
-              <a class="button button-quiet" href="#work">${copy.hero.primary}</a>
-              <a class="button button-quiet" href="./assets/bruce-tu-resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看简历（PDF，新标签页打开）' : 'View résumé (Chinese PDF, opens in a new tab)'}">${copy.hero.secondary}</a>
+        <section id="intro">
+          <div class="hero section-pad">
+            <div class="hero-copy">
+              <h1><span>${copy.hero.title}</span> <small>${copy.hero.alias}</small></h1>
+              <p class="hero-motto" lang="en">${copy.hero.motto}</p>
+              <ul class="hero-education" aria-label="${copy.journey.title}">
+                ${copy.hero.education.map(([id, school, degree, distinction]) => `
+                  <li>
+                    <a href="#school-${id}">
+                      <strong>${school}</strong>
+                      <span class="hero-qualification">
+                        <span>${degree}</span>
+                        ${distinction ? `<span class="hero-distinction">${distinction}</span>` : ''}
+                      </span>
+                    </a>
+                  </li>`).join('')}
+              </ul>
+              <div class="hero-actions">
+                <a class="content-link" href="#work">${icon(projectsIcon)}${copy.hero.primary}</a>
+                <a class="content-link" href="${resumePath}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看简历（PDF，新标签页打开）' : 'View résumé (Chinese PDF, opens in a new tab)'}">${icon(resumeIcon)}${copy.hero.secondary}</a>
+              </div>
             </div>
-          </div>
-          <div class="portrait-wrap">
-            <div class="portrait-orbit orbit-one"></div>
-            <div class="portrait-orbit orbit-two"></div>
-            <div class="portrait-card">
-              <img src="./assets/profile.jpg" alt="${copy.hero.portraitAlt}" />
-            </div>
-            <div class="floating-card floating-bottom"><span>${copy.hero.location}</span></div>
+            <figure class="portrait">
+              <img src="./assets/profile.jpg" alt="${copy.hero.portraitAlt}" width="1066" height="1600" fetchpriority="high" />
+              <figcaption>${icon(locationIcon)}${copy.hero.location}</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -561,14 +584,38 @@ function render() {
               <div class="section-heading"><h2>${copy.about.title}</h2></div>
               <p>${copy.about.body}</p>
               <p>${copy.about.body2}</p>
-              <div class="bt-profile-metrics" role="group" aria-label="${lang === 'zh' ? '作品与研究成果' : 'Project and research highlights'}">${copy.about.metrics.map(metric => `<div class="bt-profile-metric"><strong class="metric-value" data-counter data-target="${metric.value}" data-suffix="${metric.suffix}" aria-label="${metric.value.toLocaleString('en-US')}${metric.suffix}">${metric.value.toLocaleString('en-US')}${metric.suffix}</strong><span>${metric.label}</span></div>`).join('')}</div>
-              <small class="metrics-note">${copy.about.metricsNote}</small>
+              <div class="project-highlights">
+                <h3><a href="#project-travel">Xiooh Travel</a></h3>
+                <dl class="bt-profile-metrics">
+                  ${copy.about.metrics.map(({label, value, suffix}) => `
+                    <div class="bt-profile-metric">
+                      <dt>${label}</dt>
+                      <dd>${value.toLocaleString('en-US')}${suffix}</dd>
+                    </div>`).join('')}
+                </dl>
+              </div>
             </div>
             <div class="interest-gallery" role="region" aria-roledescription="${lang === 'zh' ? '图片轮播' : 'carousel'}" aria-label="${copy.about.galleryLabel}">
               <div class="gallery-stage">
-                ${copy.about.gallery.map((slide, index) => `<figure class="gallery-slide gallery-${slide.kind}${index === galleryIndex ? ' is-current' : ''}" aria-hidden="${index !== galleryIndex}" ${index !== galleryIndex ? 'inert' : ''}><img src="./assets/${slide.image}" alt="${slide.alt}" loading="lazy" draggable="false" /><figcaption class="gallery-caption"><div><h3>${slide.title}</h3><p>${slide.detail}</p></div><a class="content-link" href="${slide.url}" ${slide.url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${slide.link}: ${slide.title}">${slide.link}</a></figcaption></figure>`).join('')}
+                ${copy.about.gallery.map((slide, index) => `
+                  <figure class="gallery-slide gallery-${slide.kind}${index === galleryIndex ? ' is-current' : ''}" aria-hidden="${index !== galleryIndex}" ${index !== galleryIndex ? 'inert' : ''}>
+                    <div class="gallery-media">
+                      <img src="./assets/${slide.image}" alt="${slide.alt}" loading="lazy" draggable="false" />
+                    </div>
+                    <figcaption class="gallery-caption">
+                      <div>
+                        <h3>${slide.title}</h3>
+                        <p>${slide.detail}</p>
+                      </div>
+                      <a class="text-link" href="${slide.url}" ${slide.url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${slide.link}: ${slide.title}">${slide.link}</a>
+                    </figcaption>
+                  </figure>`).join('')}
               </div>
-              <div class="gallery-footer"><div class="gallery-selectors" role="group" aria-label="${lang === 'zh' ? '选择图片' : 'Choose an image'}">${copy.about.gallery.map((slide,index) => `<button type="button" data-gallery-select="${index}" aria-pressed="${index === galleryIndex}">${slide.label}</button>`).join('')}</div></div>
+              <div class="gallery-selectors" role="group" aria-label="${lang === 'zh' ? '选择图片' : 'Choose an image'}">
+                ${copy.about.gallery.map((slide, index) => `
+                  <button type="button" data-gallery-select="${index}" aria-pressed="${index === galleryIndex}">${slide.label}</button>
+                `).join('')}
+              </div>
               <span class="gallery-status sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
             </div>
           </div>
@@ -601,66 +648,140 @@ function render() {
             <div class="section-heading"><h2>${copy.work.title}</h2></div>
             <div class="project-grid">
               ${copy.work.cards.map(card => `
-                <article class="project-card ${card.id}" data-reading-anchor="work-${card.id}">
+                <article class="project-card" id="project-${card.id}" data-reading-anchor="work-${card.id}">
                   <div class="project-image-wrap">
                     <a class="project-image-link" href="${card.url}" target="_blank" rel="noreferrer" aria-label="${copy.work.visit}: ${card.title}">
                       <img src="${card.image}" alt="${card.alt}" loading="lazy" />
                     </a>
                   </div>
                   <div class="project-body">
-                    <div class="project-title-row"><h3>${card.title}</h3><span>${card.titleEn}</span></div>
+                    <div class="project-title-row">
+                      <div>
+                        <h3>${card.title}</h3>
+                        <span>${card.subtitle}</span>
+                      </div>
+                      <a class="content-link" href="${card.url}" target="_blank" rel="noopener noreferrer" aria-label="${copy.work.visit}: ${card.title}">${copy.work.visit}</a>
+                    </div>
                     <p>${card.body}</p>
-                    <div class="project-stack">${card.stack}</div>
-                    <div class="project-meta"><div class="project-results">${card.metric.map(item => `<span>${item}</span>`).join('')}</div><a class="content-link" href="${card.url}" target="_blank" rel="noopener noreferrer" aria-label="${copy.work.visit}: ${card.title}">${copy.work.visit}</a></div>
-
+                    <div class="project-meta">
+                      <div class="project-results">${card.metric.map(item => `<span>${item}</span>`).join('')}</div>
+                      <span class="project-stack">${card.stack}</span>
+                    </div>
                   </div>
                 </article>`).join('')}
             </div>
-            <div class="lab-grid"><span class="lab-label">${copy.work.moreLabel}</span>${copy.work.more.map(([title, text]) => `<div class="lab-item"><h3>${title}</h3><p>${text}</p></div>`).join('')}</div>
+            <div class="lab-grid">
+              <h3 class="lab-label">${copy.work.moreLabel}</h3>
+              ${copy.work.more.map(([title, text]) => `
+                <div class="lab-item">
+                  <h4>${title}</h4>
+                  <p>${text}</p>
+                </div>`).join('')}
+            </div>
           </div>
         </section>
 
         <section class="section-pad journey-section" id="education">
           <div class="section-heading"><h2>${copy.journey.title}</h2></div>
           <div class="education-grid">${copy.journey.items.map(school => `
-            <article class="education-card" data-reading-anchor="education-${school.id}">
+            <article class="education-card" id="school-${school.id}" data-reading-anchor="education-${school.id}">
               <div class="education-image"><img src="${school.image}" alt="${school.imageAlt}" loading="lazy" /></div>
               <div class="education-copy">
-                <div class="education-meta"><span class="education-date">${school.date}</span>${school.status ? `<span class="study-status">${school.status}</span>` : ''}</div>
-                <div class="institution-identity education-identity">
-                  ${universityMark(school.id)}
-                  <h3>${phrases(school.name)}</h3>
+                <div class="education-meta">
+                  <div class="institution-identity education-identity">
+                    ${universityMark(school.id)}
+                    <h3>${phrases(school.name)}</h3>
+                  </div>
+                  <span class="education-date">${school.date}</span>
                 </div>
-                <div class="degree-meta"><span>${school.degree}</span><span>${school.faculty}</span></div>
+                <div class="degree-meta">
+                  <span>${school.degree}</span>
+                  <span>${school.faculty}</span>
+                  ${school.status ? `<span class="study-status">${school.status}</span>` : ''}
+                </div>
                 <p class="education-program">${phrases(school.program)}</p>
                 ${school.programEn ? `<p class="education-program-en" lang="en">${phrases(school.programEn)}</p>` : ''}
-                ${school.focus ? `<ul class="education-focus">${school.focus.map(item => `<li>${item}</li>`).join('')}</ul><p class="education-advisor">${school.advisor}</p><div class="education-achievements">${school.achievements.map(item => `<span>${item}</span>`).join('')}</div>` : ''}
+                ${school.focus ? `
+                  <ul class="education-focus">${school.focus.map(item => `<li>${item}</li>`).join('')}</ul>
+                  <p class="education-advisor">${school.advisor}</p>
+                  <div class="education-achievements">${school.achievements.map(item => `<span>${item}</span>`).join('')}</div>
+                ` : ''}
               </div>
             </article>`).join('')}</div>
-          <div class="recognition-row"><h3>${lang === 'zh' ? '荣誉与成果' : 'Honors & awards'}</h3><ul class="award-list">${copy.journey.awards.map(award => `<li>${award}</li>`).join('')}</ul></div>
+          <div class="recognition-row">
+            <h3>${icon(medalIcon)}${lang === 'zh' ? '荣誉与成果' : 'Honors & awards'}</h3>
+            <ul class="award-list">${copy.journey.awards.map(award => `<li>${award}</li>`).join('')}</ul>
+          </div>
         </section>
 
         <section class="section-pad publications-section" id="research">
           <div class="section-heading"><h2>${lang === 'zh' ? '论文发表' : 'Publications'}</h2></div>
-          <div class="preprint-list">${preprints.map(paper => `<article class="preprint-item" data-reading-anchor="preprint-${paper.id}">
-            <div class="preprint-meta"><p>arXiv</p><span>${lang === 'zh' ? '预印本 · 共同作者' : 'Preprint · Co-author'}</span><time datetime="${paper.date}">${paper.date.replaceAll('-', '.')}</time></div>
-            <div class="publication-copy"><h3 lang="en"><a href="${paper.url}" target="_blank" rel="noopener noreferrer">${paper.title}</a></h3><div class="publication-links"><a class="content-link" href="${paper.pdf}" target="_blank" rel="noopener noreferrer" type="application/pdf">${lang === 'zh' ? '阅读论文' : 'Read paper'}</a><a class="content-link" href="${paper.url}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? 'arXiv 摘要' : 'arXiv abstract'}</a></div></div>
-          </article>`).join('')}</div>
-          <div class="publication-list">${copy.journey.papers.map(([title, meta], index) => {
-            const paper = publications[index];
-            return `<article class="publication-item" data-reading-anchor="paper-${index}"><button class="publication-image" type="button" data-cover-index="${index}" aria-haspopup="dialog" aria-label="${lang === 'zh' ? '查看会议封面' : 'View conference cover'}: ${paper.venue}"><img src="./assets/conferences/${paper.image}" alt="${paper.alt[lang]}" loading="lazy" /><span aria-hidden="true">${lang === 'zh' ? '查看封面' : 'View cover'} ⤢</span></button><div class="publication-copy"><p class="publication-venue">${meta}</p><h3><a href="${paper.url}" target="_blank" rel="noopener noreferrer">${title}</a></h3><div class="publication-links"><a class="content-link" href="${paper.url}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '阅读论文' : 'Read paper'}</a><a class="content-link" href="${paper.source}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '会议资料' : 'Conference'}</a></div>${paper.award ? `<p class="publication-award" lang="en"><span class="award-icon" aria-hidden="true">${medalIcon}</span><span>${paper.award}</span></p>` : ''}</div></article>`;
-          }).join('')}</div>
-          <p class="publication-credits"><a href="https://github.com/Bruce-778/Bruce-778.github.io/blob/main/ASSET_SOURCES.md" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '图片来源与署名' : 'Image sources & credits'} ↗</a></p>
+          <div class="preprint-list">
+            ${preprints.map(paper => `
+              <article class="preprint-item" data-reading-anchor="preprint-${paper.id}">
+                <div class="publication-copy">
+                  <p class="publication-venue">
+                    <strong>arXiv</strong>
+                    <span>${lang === 'zh' ? '预印本 · 共同作者' : 'Preprint · Co-author'}</span>
+                    <time datetime="${paper.date}">${paper.date.replaceAll('-', '.')}</time>
+                  </p>
+                  <h3 lang="en"><a href="${paper.url}" target="_blank" rel="noopener noreferrer">${paper.title}</a></h3>
+                </div>
+                <div class="publication-links">
+                  <a class="content-link" href="${paper.pdf}" target="_blank" rel="noopener noreferrer" type="application/pdf">${lang === 'zh' ? '阅读论文' : 'Read paper'}</a>
+                  <a class="text-link" href="${paper.url}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? 'arXiv 摘要' : 'arXiv abstract'}</a>
+                </div>
+              </article>`).join('')}
+          </div>
+          <div class="publication-list">
+            ${publications.map((paper, index) => {
+              const title = publicationTitle(paper);
+              return `
+                <article class="publication-item" id="paper-${paper.id}" data-reading-anchor="paper-${paper.id}">
+                  <button class="publication-image" type="button" data-cover-index="${index}" aria-haspopup="dialog" aria-label="${lang === 'zh' ? '查看会议封面' : 'View conference cover'}: ${paper.venue}">
+                    <img src="./assets/conferences/${paper.image}" alt="${paper.alt[lang]}" loading="lazy" />
+                    ${icon(zoomIcon)}
+                  </button>
+                  <div class="publication-copy">
+                    <p class="publication-venue"><strong>${paper.venue}</strong><span>${authorship[paper.role][lang]}</span></p>
+                    <h3 lang="${/\p{Script=Han}/u.test(title) ? 'zh-CN' : 'en'}"><a href="${paper.url}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
+                    ${paper.award ? `<p class="publication-award" lang="en">${icon(medalIcon)}${paper.award}</p>` : ''}
+                  </div>
+                  <div class="publication-links">
+                    <a class="content-link" href="${paper.url}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '阅读论文' : 'Read paper'}<span class="sr-only"> · ${paper.venue}</span></a>
+                    <a class="text-link" href="${paper.source}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '会议资料' : 'Conference'}<span class="sr-only"> · ${paper.venue}</span></a>
+                  </div>
+                </article>`;
+            }).join('')}
+          </div>
+          <p class="publication-credits"><a href="https://github.com/Bruce-778/Bruce-778.github.io/blob/main/ASSET_SOURCES.md" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '图片来源与署名' : 'Image sources & credits'}</a></p>
         </section>
 
         <section class="section-pad contact-section" id="contact">
-          <div class="contact-heading"><div class="section-heading"><h2>${copy.contact.title}</h2></div><p class="contact-location">${contactIcon(locationIcon)}<span class="sr-only">${copy.contact.basedLabel}: </span>${copy.contact.location}</p></div>
+          <div class="contact-heading">
+            <div class="section-heading"><h2>${copy.contact.title}</h2></div>
+            <p class="contact-location">${icon(locationIcon)}<span class="sr-only">${copy.contact.basedLabel}: </span>${copy.contact.location}</p>
+          </div>
           <div class="contact-emails">
-            ${[[copy.contact.emailLabel, 'tubinghao11103@163.com'], [copy.contact.emailAltLabel, copy.contact.emailAlt]].map(([label, email]) => `<div class="contact-email"><span class="contact-email-label">${contactIcon(envelopeIcon)}${label}</span><a class="contact-email-address" href="mailto:${email}">${email}</a></div>`).join('')}
+            ${[[copy.contact.emailLabel, 'tubinghao11103@163.com'], [copy.contact.emailAltLabel, copy.contact.emailAlt]].map(([label, email]) => `
+              <div class="contact-email">
+                <span class="contact-email-label">${icon(envelopeIcon)}${label}</span>
+                <a class="contact-email-address" href="mailto:${email}">${email}</a>
+              </div>`).join('')}
           </div>
           <div class="contact-utilities">
-            <div class="contact-github"><span>${contactIcon(githubIcon)}GitHub</span><a href="https://github.com/Bruce-778" target="_blank" rel="noopener noreferrer">github.com/Bruce-778</a></div>
-            <div class="resume-links" role="group" aria-label="${copy.contact.resumeLabel}"><a class="content-link" href="./assets/bruce-tu-resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看中文简历（PDF，新标签页打开）' : 'View Chinese résumé (PDF, opens in a new tab)'}">${contactIcon(resumeIcon)}${copy.contact.resumeLink}</a><a class="contact-text-link" href="./assets/bruce-tu-resume.pdf" download="Binghao-Tu-Resume.pdf">${contactIcon(downloadIcon)}${lang === 'zh' ? '下载 PDF' : 'Download PDF'}</a></div>
+            <div class="contact-github">
+              <span>${icon(githubIcon)}GitHub</span>
+              <a href="${githubProfile}" target="_blank" rel="noopener noreferrer">github.com/Bruce-778</a>
+            </div>
+            <div class="resume-links" role="group" aria-label="${copy.contact.resumeLabel}">
+              <a class="content-link" href="${resumePath}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看中文简历（PDF，新标签页打开）' : 'View Chinese résumé (PDF, opens in a new tab)'}">
+                ${icon(resumeIcon)}${copy.contact.resumeLink}
+              </a>
+              <a class="text-link" href="${resumePath}" download="Binghao-Tu-Resume.pdf">
+                ${icon(downloadIcon)}${lang === 'zh' ? '下载 PDF' : 'Download PDF'}
+              </a>
+            </div>
           </div>
         </section>
       </main>
@@ -668,58 +789,86 @@ function render() {
     </div>
     <dialog class="cover-dialog" aria-labelledby="cover-title" aria-describedby="cover-description">
       <div class="cover-panel">
-        <div class="cover-heading"><div><p>${lang === 'zh' ? '会议封面' : 'CONFERENCE COVER'}</p><h2 id="cover-title"></h2></div><form method="dialog"><button class="cover-close" aria-label="${lang === 'zh' ? '关闭封面预览' : 'Close cover preview'}" autofocus>×</button></form></div>
-        <div class="cover-art"><img alt="" /></div>
+        <div class="cover-heading">
+          <h2 id="cover-title"></h2>
+          <span class="cover-count" role="status"></span>
+          <form method="dialog">
+            <button class="cover-close" aria-label="${lang === 'zh' ? '关闭封面预览' : 'Close cover preview'}">${icon(closeIcon)}</button>
+          </form>
+        </div>
+        <div class="cover-art"><img alt="" draggable="false" /></div>
         <p class="cover-description" id="cover-description"></p>
-        <div class="cover-bottom"><div class="cover-links"><a data-cover-paper target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '阅读论文 ↗' : 'Read paper ↗'}</a><a data-cover-source target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '官方来源 ↗' : 'Official source ↗'}</a></div><div class="cover-controls"><button type="button" data-cover-step="-1" aria-label="${lang === 'zh' ? '上一张封面' : 'Previous cover'}">←</button><span class="cover-count" role="status"></span><button type="button" data-cover-step="1" aria-label="${lang === 'zh' ? '下一张封面' : 'Next cover'}">→</button></div></div>
+        <div class="cover-bottom">
+          <div class="cover-links">
+            <a class="text-link" data-cover-paper target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '阅读论文' : 'Read paper'}</a>
+            <a class="text-link" data-cover-source target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '官方来源' : 'Source'}</a>
+          </div>
+          <div class="cover-controls">
+            <button type="button" data-cover-step="-1" aria-label="${lang === 'zh' ? '上一张封面' : 'Previous cover'}">${icon(previousIcon)}</button>
+            <button type="button" data-cover-step="1" aria-label="${lang === 'zh' ? '下一张封面' : 'Next cover'}">${icon(nextIcon)}</button>
+          </div>
+        </div>
       </div>
     </dialog>
   `;
 
-  document.querySelector('.lang-toggle').addEventListener('click', () => {
-    // Preserve the reading landmark while the new language reflows.
-    const landmarks = [...document.querySelectorAll('main section[id], [data-reading-anchor]')];
-    const readingLine = Math.min(window.innerHeight * .3, 240);
-    const current = landmarks.filter(element => {
-      const rect = element.getBoundingClientRect();
-      return rect.top <= readingLine && rect.bottom > readingLine;
-    }).at(-1) || landmarks[0];
-    const key = current.dataset.readingAnchor;
-    const previousTop = current.getBoundingClientRect().top;
-    const id = current.id;
-    lang = lang === 'zh' ? 'en' : 'zh';
-    try { localStorage.setItem('bruce-lang', lang); } catch { /* The language switch also works without storage. */ }
-    const url = new URL(location.href);
-    url.searchParams.set('lang', lang);
-    history.replaceState(null, '', url);
-    // Native scroll anchoring must not compete with the reading-position restore.
-    document.documentElement.classList.add('is-switching-language');
-    render();
-    const replacement = key ? document.querySelector(`[data-reading-anchor="${key}"]`) : document.getElementById(id);
-    const restorePosition = () => {
-      if (!replacement.isConnected) return;
-      window.scrollBy({ top: replacement.getBoundingClientRect().top - previousTop, behavior: 'instant' });
-    };
+  protectLineEndings();
+  setupMenu();
+  setupGallery(copy.about);
+  setupCoverPreview();
+  setupActiveNavigation();
+  document.querySelector('.lang-toggle').addEventListener('click', switchLanguage);
+}
+
+function switchLanguage() {
+  // Preserve the reading landmark while the new language reflows.
+  const landmarks = [...document.querySelectorAll('main section[id], [data-reading-anchor]')];
+  const readingLine = Math.max(100, Math.min(window.innerHeight * .3, 240));
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  const current = landmarks.filter(element => {
+    const rect = element.getBoundingClientRect();
+    return rect.top <= readingLine && rect.bottom > readingLine;
+  }).at(-1) || landmarks[0];
+  const key = current.dataset.readingAnchor;
+  const previousTop = current.getBoundingClientRect().top;
+  const id = current.id;
+  lang = lang === 'zh' ? 'en' : 'zh';
+  try { localStorage.setItem('bruce-lang', lang); } catch { /* The language switch also works without storage. */ }
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState(null, '', url);
+  // Native scroll anchoring must not compete with the reading-position restore.
+  document.documentElement.classList.add('is-switching-language');
+  render();
+  const replacement = key ? document.querySelector(`[data-reading-anchor="${key}"]`) : document.getElementById(id);
+  const restorePosition = () => {
+    if (!replacement.isConnected) return;
+    const top = atBottom ? document.documentElement.scrollHeight : window.scrollY + replacement.getBoundingClientRect().top - previousTop;
+    window.scrollTo({ top, behavior: 'instant' });
+  };
+  restorePosition();
+  requestAnimationFrame(() => {
     restorePosition();
     requestAnimationFrame(() => {
       restorePosition();
-      requestAnimationFrame(() => {
-        restorePosition();
-        document.documentElement.classList.remove('is-switching-language');
-      });
+      document.documentElement.classList.remove('is-switching-language');
     });
-    document.querySelector('.lang-toggle').focus({ preventScroll: true });
   });
+  document.querySelector('.lang-toggle').focus({ preventScroll: true });
+}
 
-  protectLineEndings();
+function setupMenu() {
   const menu = document.querySelector('.menu-toggle');
   const header = document.querySelector('.site-header');
   const setMenu = (open) => {
     menu.setAttribute('aria-expanded', String(open));
     header.classList.toggle('is-menu-open', open);
   };
-  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
-  header.querySelectorAll('.site-nav a').forEach(link => link.addEventListener('click', () => {
+  menu.addEventListener('click', () => {
+    menu.focus({ preventScroll: true });
+    setMenu(menu.getAttribute('aria-expanded') !== 'true');
+  });
+  header.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
     if (menu.getAttribute('aria-expanded') === 'true') {
       const target = document.querySelector(link.getAttribute('href'));
       target.tabIndex = -1;
@@ -730,13 +879,19 @@ function render() {
   header.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
   });
-  const closeMenu = event => { if (!header.contains(event.target)) setMenu(false); };
+  const closeMenu = event => {
+    if (!event.target.closest('.menu-toggle, .site-nav')) setMenu(false);
+  };
+  const breakpoint = window.matchMedia('(max-width: 820px)');
+  const resetMenu = () => setMenu(false);
+  breakpoint.addEventListener('change', resetMenu);
   document.addEventListener('click', closeMenu);
-  cleanupView.push(() => document.removeEventListener('click', closeMenu));
-  setupGallery(copy.about);
-  setupCoverPreview(copy);
-  animateCounters();
-  setupActiveNavigation();
+  document.addEventListener('focusin', closeMenu);
+  cleanupView.push(() => {
+    breakpoint.removeEventListener('change', resetMenu);
+    document.removeEventListener('click', closeMenu);
+    document.removeEventListener('focusin', closeMenu);
+  });
 }
 
 render();
