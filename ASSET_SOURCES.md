@@ -1,6 +1,10 @@
 # Image sources
 
-The page uses the owner's portrait, actual product screenshots, campus photographs, and official conference covers. Paper-interior figures and generated decorative illustrations are not rendered.
+The page uses the owner's portrait, actual product screenshots, campus photographs, and official conference covers. Publication previews show the conference artwork.
+
+## Homepage landscape
+
+The owner lists Hangzhou and Ningbo as home locations. The introductory section uses a West Lake illustration created for this site with OpenAI Image Gen on 2026-12-12. The original panorama was encoded at its native 2021 × 778 resolution as `public/assets/west-lake.webp`. CSS positions this decorative background independently from the owner's original portrait.
 
 ## Conference covers — updated 2026-10-18
 
@@ -37,7 +41,7 @@ The website serves WOFF2 files from `public/assets/fonts/`. These were downloade
 | Typeface | Use | Source and license |
 | --- | --- | --- |
 | DM Sans | Latin body text, numbers and controls | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/dmsans) · [OFL](public/assets/fonts/dmsans-OFL.txt) |
-| EB Garamond | Name, English headings and italic motto | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/ebgaramond) · [OFL](public/assets/fonts/ebgaramond-OFL.txt) |
+| EB Garamond | Bruce wordmark, name, English headings and italic motto | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/ebgaramond) · [OFL](public/assets/fonts/ebgaramond-OFL.txt) |
 | Noto Sans SC | Chinese body text and controls, subset for page copy | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc) · [OFL](public/assets/fonts/notosanssc-OFL.txt) |
 | Noto Serif SC | Subset for the Chinese name and headings | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notoserifsc) · [OFL](public/assets/fonts/notoserifsc-OFL.txt) |
 

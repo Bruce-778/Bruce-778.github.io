@@ -139,7 +139,6 @@ const content = {
       basedLabel: '所在地',
       location: '宁波',
       resumeLabel: '简历',
-      resumeLink: '查看简历',
     },
     footer: '© 2026 屠炳豪 Bruce Tu',
     toggle: 'EN',
@@ -254,7 +253,6 @@ const content = {
       basedLabel: 'Based in',
       location: 'Ningbo',
       resumeLabel: 'Résumé',
-      resumeLink: 'View résumé',
     },
     footer: '© 2026 Binghao Tu (Bruce)',
     toggle: '中文',
@@ -390,11 +388,51 @@ function onSwipe(surface, moveBy) {
   surface.addEventListener('lostpointercapture', () => { start = null; });
 }
 
+// Both segmented controls have variable-width labels. Measure only when the
+// selected option or its actual layout changes, including after fonts load.
+function trackSelection(group) {
+  let selected;
+  const align = () => {
+    if (!selected?.offsetWidth) return;
+    group.style.setProperty('--selection-x', `${selected.offsetLeft}px`);
+    group.style.setProperty('--selection-width', `${selected.offsetWidth}px`);
+  };
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(align);
+    observer.observe(group);
+    for (const item of group.children) observer.observe(item);
+    cleanupView.push(() => observer.disconnect());
+  } else {
+    window.addEventListener('resize', align);
+    cleanupView.push(() => window.removeEventListener('resize', align));
+  }
+  return item => {
+    selected = item;
+    align();
+  };
+}
+
+// Keep reflections local to the control under the pointer. No scroll or
+// animation loop is needed, and keyboard and touch users get the same actions.
+function setupGlassHighlights() {
+  const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const reflect = event => {
+    if (!motion.matches || event.pointerType !== 'mouse') return;
+    const control = event.currentTarget;
+    const x = Math.round(event.clientX - control.getBoundingClientRect().left);
+    control.style.setProperty('--light-x', `${x}px`);
+  };
+  document.querySelectorAll('.glass-button,.segmented').forEach(control => {
+    control.addEventListener('pointermove', reflect, { passive: true });
+  });
+}
+
 function setupGallery(copy) {
   const gallery = document.querySelector('.interest-gallery');
   const slides = [...gallery.querySelectorAll('.gallery-slide')];
   const selectors = [...gallery.querySelectorAll('[data-gallery-select]')];
   const status = gallery.querySelector('.gallery-status');
+  const positionSelection = trackSelection(gallery.querySelector('.gallery-selectors'));
   const show = (index, announce = true) => {
     galleryIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
@@ -403,6 +441,7 @@ function setupGallery(copy) {
       slide.inert = i !== galleryIndex;
     });
     selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === galleryIndex)));
+    positionSelection(selectors[galleryIndex]);
     if (announce) status.textContent = `${galleryIndex + 1} / ${slides.length} · ${copy.gallery[galleryIndex].title}`;
   };
   selectors.forEach((button, i) => button.addEventListener('click', () => {
@@ -421,7 +460,10 @@ function setupGallery(copy) {
 }
 
 function setupActiveNavigation() {
-  const links = [...document.querySelectorAll('.site-nav a')];
+  const header = document.querySelector('.site-header');
+  const nav = header.querySelector('.site-nav');
+  const links = [...nav.querySelectorAll('a')];
+  const positionSelection = trackSelection(nav);
   const menu = document.querySelector('.menu-toggle');
   const currentLabel = menu.querySelector('.menu-current');
   const progress = document.querySelector('.reading-progress');
@@ -438,7 +480,9 @@ function setupActiveNavigation() {
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    const label = links.find(link => link.getAttribute('href') === `#${id}`)?.textContent;
+    const selected = links.find(link => link.getAttribute('href') === `#${id}`);
+    positionSelection(selected);
+    const label = selected?.textContent;
     if (label && currentLabel.textContent !== label) {
       currentLabel.textContent = label;
       menu.setAttribute('aria-label', `${lang === 'zh' ? '页面导航：' : 'Page navigation: '}${label}`);
@@ -449,6 +493,7 @@ function setupActiveNavigation() {
     frame = 0;
     const distance = document.documentElement.scrollHeight - window.innerHeight;
     const fraction = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
     progress.style.transform = `scaleX(${fraction})`;
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
       setActive(sections.at(-1).id);
@@ -523,6 +568,7 @@ function render() {
   cleanupView.forEach(cleanup => cleanup());
   cleanupView = [];
   const copy = content[lang];
+  const resumeLabel = copy.hero.secondary + (lang === 'zh' ? '（中文 PDF，新标签页打开）' : ' (Chinese PDF, opens in a new tab)');
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.title = 'Binghao Tu';
   app.innerHTML = `
@@ -531,17 +577,17 @@ function render() {
       <div class="reading-progress" aria-hidden="true"></div>
       <header class="site-header">
         <div class="header-inner section-pad">
-          <a class="wordmark" href="#intro" aria-label="Binghao Tu · ${copy.nav[0][1]}">BT<span>.</span></a>
-          <button class="menu-toggle" type="button" aria-label="${lang === 'zh' ? '页面导航：首页' : 'Page navigation: Intro'}" aria-expanded="false" aria-controls="main-navigation">
+          <a class="wordmark" href="#intro" aria-label="Bruce · ${copy.nav[0][1]}">Bruce</a>
+          <button class="menu-toggle glass-button" type="button" aria-label="${lang === 'zh' ? '页面导航：首页' : 'Page navigation: Intro'}" aria-expanded="false" aria-controls="main-navigation">
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="menu-current">${copy.nav[0][1]}</span>
           </button>
-          <nav class="site-nav" id="main-navigation" aria-label="${lang === 'zh' ? '页面导航' : 'Page navigation'}">
+          <nav class="site-nav segmented" id="main-navigation" aria-label="${lang === 'zh' ? '页面导航' : 'Page navigation'}">
             ${copy.nav.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}
           </nav>
           <div class="header-actions">
-            <a class="header-github" href="${githubProfile}" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Bruce-778">${icon(githubIcon)}</a>
-            <button class="lang-toggle" type="button" aria-label="${copy.ariaToggle}" title="${copy.ariaToggle}">
+            <a class="header-github glass-button" href="${githubProfile}" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Bruce-778">${icon(githubIcon)}</a>
+            <button class="lang-toggle glass-button" type="button" aria-label="${copy.toggle} · ${copy.ariaToggle}" title="${copy.ariaToggle}">
               ${icon(translateIcon)}${copy.toggle}
             </button>
           </div>
@@ -567,12 +613,14 @@ function render() {
                   </li>`).join('')}
               </ul>
               <div class="hero-actions">
-                <a class="content-link" href="#work">${icon(projectsIcon)}${copy.hero.primary}</a>
-                <a class="content-link" href="${resumePath}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看简历（PDF，新标签页打开）' : 'View résumé (Chinese PDF, opens in a new tab)'}">${icon(resumeIcon)}${copy.hero.secondary}</a>
+                <a class="content-link glass-button" href="#work">${icon(projectsIcon)}${copy.hero.primary}</a>
+                <a class="content-link glass-button" href="${resumePath}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${resumeLabel}">${icon(resumeIcon)}${copy.hero.secondary}</a>
               </div>
             </div>
             <figure class="portrait">
-              <img src="./assets/profile.jpg" alt="${copy.hero.portraitAlt}" width="1066" height="1600" fetchpriority="high" />
+              <div class="portrait-crop">
+                <img src="./assets/profile.jpg" alt="${copy.hero.portraitAlt}" width="1066" height="1600" fetchpriority="high" />
+              </div>
               <figcaption>${icon(locationIcon)}${copy.hero.location}</figcaption>
             </figure>
           </div>
@@ -611,7 +659,7 @@ function render() {
                     </figcaption>
                   </figure>`).join('')}
               </div>
-              <div class="gallery-selectors" role="group" aria-label="${lang === 'zh' ? '选择图片' : 'Choose an image'}">
+              <div class="gallery-selectors segmented" role="group" aria-label="${lang === 'zh' ? '选择图片' : 'Choose an image'}">
                 ${copy.about.gallery.map((slide, index) => `
                   <button type="button" data-gallery-select="${index}" aria-pressed="${index === galleryIndex}">${slide.label}</button>
                 `).join('')}
@@ -660,7 +708,7 @@ function render() {
                         <h3>${card.title}</h3>
                         <span>${card.subtitle}</span>
                       </div>
-                      <a class="content-link" href="${card.url}" target="_blank" rel="noopener noreferrer" aria-label="${copy.work.visit}: ${card.title}">${copy.work.visit}</a>
+                      <a class="content-link glass-button" href="${card.url}" target="_blank" rel="noopener noreferrer" aria-label="${copy.work.visit}: ${card.title}">${copy.work.visit}</a>
                     </div>
                     <p>${card.body}</p>
                     <div class="project-meta">
@@ -728,7 +776,7 @@ function render() {
                   <h3 lang="en"><a href="${paper.url}" target="_blank" rel="noopener noreferrer">${paper.title}</a></h3>
                 </div>
                 <div class="publication-links">
-                  <a class="content-link" href="${paper.pdf}" target="_blank" rel="noopener noreferrer" type="application/pdf">${lang === 'zh' ? '阅读论文' : 'Read paper'}</a>
+                  <a class="content-link glass-button" href="${paper.pdf}" target="_blank" rel="noopener noreferrer" type="application/pdf">${lang === 'zh' ? '阅读论文' : 'Read paper'}</a>
                   <a class="text-link" href="${paper.url}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? 'arXiv 摘要' : 'arXiv abstract'}</a>
                 </div>
               </article>`).join('')}
@@ -748,7 +796,7 @@ function render() {
                     ${paper.award ? `<p class="publication-award" lang="en">${icon(medalIcon)}${paper.award}</p>` : ''}
                   </div>
                   <div class="publication-links">
-                    <a class="content-link" href="${paper.url}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '阅读论文' : 'Read paper'}<span class="sr-only"> · ${paper.venue}</span></a>
+                    <a class="content-link glass-button" href="${paper.url}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '阅读论文' : 'Read paper'}<span class="sr-only"> · ${paper.venue}</span></a>
                     <a class="text-link" href="${paper.source}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '会议资料' : 'Conference'}<span class="sr-only"> · ${paper.venue}</span></a>
                   </div>
                 </article>`;
@@ -775,8 +823,8 @@ function render() {
               <a href="${githubProfile}" target="_blank" rel="noopener noreferrer">github.com/Bruce-778</a>
             </div>
             <div class="resume-links" role="group" aria-label="${copy.contact.resumeLabel}">
-              <a class="content-link" href="${resumePath}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${lang === 'zh' ? '查看中文简历（PDF，新标签页打开）' : 'View Chinese résumé (PDF, opens in a new tab)'}">
-                ${icon(resumeIcon)}${copy.contact.resumeLink}
+              <a class="content-link glass-button" href="${resumePath}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${resumeLabel}">
+                ${icon(resumeIcon)}${copy.hero.secondary}
               </a>
               <a class="text-link" href="${resumePath}" download="Binghao-Tu-Resume.pdf">
                 ${icon(downloadIcon)}${lang === 'zh' ? '下载 PDF' : 'Download PDF'}
@@ -793,7 +841,7 @@ function render() {
           <h2 id="cover-title"></h2>
           <span class="cover-count" role="status"></span>
           <form method="dialog">
-            <button class="cover-close" aria-label="${lang === 'zh' ? '关闭封面预览' : 'Close cover preview'}">${icon(closeIcon)}</button>
+            <button class="cover-close glass-button" aria-label="${lang === 'zh' ? '关闭封面预览' : 'Close cover preview'}">${icon(closeIcon)}</button>
           </form>
         </div>
         <div class="cover-art"><img alt="" draggable="false" /></div>
@@ -804,8 +852,8 @@ function render() {
             <a class="text-link" data-cover-source target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '官方来源' : 'Source'}</a>
           </div>
           <div class="cover-controls">
-            <button type="button" data-cover-step="-1" aria-label="${lang === 'zh' ? '上一张封面' : 'Previous cover'}">${icon(previousIcon)}</button>
-            <button type="button" data-cover-step="1" aria-label="${lang === 'zh' ? '下一张封面' : 'Next cover'}">${icon(nextIcon)}</button>
+            <button class="glass-button" type="button" data-cover-step="-1" aria-label="${lang === 'zh' ? '上一张封面' : 'Previous cover'}">${icon(previousIcon)}</button>
+            <button class="glass-button" type="button" data-cover-step="1" aria-label="${lang === 'zh' ? '下一张封面' : 'Next cover'}">${icon(nextIcon)}</button>
           </div>
         </div>
       </div>
@@ -817,6 +865,7 @@ function render() {
   setupGallery(copy.about);
   setupCoverPreview();
   setupActiveNavigation();
+  setupGlassHighlights();
   document.querySelector('.lang-toggle').addEventListener('click', switchLanguage);
 }
 
