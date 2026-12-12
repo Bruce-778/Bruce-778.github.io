@@ -22,6 +22,7 @@ Each cover is presented beside its corresponding publication. Desktop cards use 
 - `profile.jpg`: portrait supplied by the site owner.
 - `xioohtravel.png`, `xioohplanner.png`: screenshots of the owner's live products at [Xiooh Travel](https://xioohtravel.com/) and [XioohPlanner](https://xioohplanner.vercel.app/).
 - `cityu-campus.jpg`, `zjut-campus.jpg`: existing campus photographs retained from the previous site. These are campus illustrations, not photographs claiming the owner's participation in an event.
+- `cityu-campus.webp` is a 1280 × 850 web copy of `cityu-campus.jpg`. The gallery and education section share this smaller version. The original JPEG remains available.
 - `bruce-tu-resume.pdf`: the exact résumé supplied by the owner on 2026-10-15, published at their request.
 
 The older `public/assets/papers/` figure files are retained in the repository for history but are not referenced by the page or carousel.

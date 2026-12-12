@@ -25,7 +25,7 @@ const universityMarks = {
 
 function universityMark(id) {
   const file = universityMarks[id];
-  return file ? `<img class="institution-mark" src="./assets/institutions/${file}" width="52" height="52" alt="" />` : '';
+  return file ? `<img class="institution-mark" src="./assets/institutions/${file}" width="52" height="52" loading="lazy" alt="" />` : '';
 }
 
 const content = {
@@ -63,7 +63,7 @@ const content = {
       ],
       galleryLabel: '学习、项目与论文',
       gallery: [
-        { label: '校园', title: '香港城市大学', detail: '计算机与信息工程硕士在读', image: 'cityu-campus.jpg', alt: '香港城市大学校园实景', kind: 'photo', url: '#education', link: '学习经历' },
+        { label: '校园', title: '香港城市大学', detail: '计算机与信息工程硕士在读', image: 'cityu-campus.webp', alt: '香港城市大学校园实景', kind: 'photo', url: '#education', link: '学习经历' },
         { label: '项目', title: 'Xiooh Travel', detail: '独立开发的日本机场接送平台', image: 'xioohtravel.png', alt: 'Xiooh Travel 已上线网站的首页截图', kind: 'screen', url: 'https://xioohtravel.com/', link: '访问网站' },
         { label: '会议', title: 'ICIC 2026', detail: '大模型认知负荷研究', image: 'conferences/icic-2026.webp', alt: 'ICIC 2026 会议论文集第七卷官方封面', kind: 'cover', url: '#paper-icic', link: '查看论文' },
       ],
@@ -118,7 +118,7 @@ const content = {
           degree: '硕士', faculty: '工程学院', status: '在读',
           program: ['计算机与信息工程'],
           programEn: ['MSc Computer and', 'Information Engineering'],
-          image: './assets/cityu-campus.jpg', imageAlt: '香港城市大学校园',
+          image: './assets/cityu-campus.webp', imageAlt: '香港城市大学校园',
         },
         {
           id: 'zjut', date: '2022.09 — 2026.06', name: ['浙江工业大学'],
@@ -178,7 +178,7 @@ const content = {
       ],
       galleryLabel: 'Education, projects, and publications',
       gallery: [
-        { label: 'Campus', title: 'City University of Hong Kong', detail: 'MSc in Computer and Information Engineering', image: 'cityu-campus.jpg', alt: 'Photograph of the City University of Hong Kong campus', kind: 'photo', url: '#education', link: 'Education' },
+        { label: 'Campus', title: 'City University of Hong Kong', detail: 'MSc in Computer and Information Engineering', image: 'cityu-campus.webp', alt: 'Photograph of the City University of Hong Kong campus', kind: 'photo', url: '#education', link: 'Education' },
         { label: 'Project', title: 'Xiooh Travel', detail: 'Airport transfers in Japan', image: 'xioohtravel.png', alt: 'Homepage screenshot of the live Xiooh Travel website', kind: 'screen', url: 'https://xioohtravel.com/', link: 'Visit website' },
         { label: 'Papers', title: 'ICIC 2026', detail: 'Cognitive overload in LLMs', image: 'conferences/icic-2026.webp', alt: 'Official cover of the ICIC 2026 proceedings, Part VII', kind: 'cover', url: '#paper-icic', link: 'View paper' },
       ],
@@ -232,7 +232,7 @@ const content = {
           id: 'cityu', date: 'Sep 2026 — Jun 2027', name: ['City University', 'of Hong Kong'],
           degree: 'MSc', faculty: 'College of Engineering', status: 'In progress',
           program: ['Computer and', 'Information Engineering'],
-          image: './assets/cityu-campus.jpg', imageAlt: 'City University of Hong Kong campus',
+          image: './assets/cityu-campus.webp', imageAlt: 'City University of Hong Kong campus',
         },
         {
           id: 'zjut', date: 'Sep 2022 — Jun 2026', name: ['Zhejiang University', 'of Technology'],
@@ -648,7 +648,7 @@ function render() {
                 ${copy.about.gallery.map((slide, index) => `
                   <figure class="gallery-slide gallery-${slide.kind}${index === galleryIndex ? ' is-current' : ''}" aria-hidden="${index !== galleryIndex}" ${index !== galleryIndex ? 'inert' : ''}>
                     <div class="gallery-media">
-                      <img src="./assets/${slide.image}" alt="${slide.alt}" loading="lazy" draggable="false" />
+                      <img src="./assets/${slide.image}" alt="${slide.alt}" ${index === galleryIndex ? 'loading="eager"' : 'loading="lazy" fetchpriority="low"'} draggable="false" />
                     </div>
                     <figcaption class="gallery-caption">
                       <div>

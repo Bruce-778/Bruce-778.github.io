@@ -312,6 +312,7 @@ main:focus,section:focus { outline:none; }
 .gallery-screen img { object-fit:contain; }
 /* Frame the building inside the printed white border of the original campus photo. */
 .gallery-photo img,#school-cityu .education-image img { transform:scale(1.26); transform-origin:42% 77%; }
+.gallery-photo .gallery-media { background:var(--paper-deep); }
 .gallery-photo img { object-position:50% 46%; }
 #school-cityu .education-image img { object-position:12% 50%; }
 .gallery-caption { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 18px; border-top:1px solid var(--line); }
