@@ -57,4 +57,4 @@ npm run build
 
 导航、首屏和正文共用内容宽度及页边距。实习和项目在 760px 起并排展示。会议论文在 1110px 及以下改成单列，封面等高并保持原图比例。正文通过 `protectLineEndings` 保护结尾词组和英文连字符词。系统设置为减少动态效果时会关闭过渡和滚动动画。
 
-字体随站点发布，文件和授权文本在 `public/assets/fonts/`。中文正文使用 Noto Sans SC 子集，栏目名称及中文姓名使用 Noto Serif SC 子集。改变中文内容时核对新字是否在对应字体中。缺字会使用系统中文字体。需要更新时可在 Google Fonts CSS API 的 `text` 参数中传入最新字符集，保留同名 WOFF2 文件及许可。
+字体和授权文本随站点发布，位于 `public/assets/fonts/`。正文和标题使用 Manrope 与 Noto Sans SC。中文姓名、Bruce 字标和座右铭分别使用 Ma Shan Zheng、Allura 和 Newsreader 斜体。除 Manrope 外，各字体只包含相应文案使用的字符。改文案时请检查新增字符，必要时通过 Google Fonts CSS API 的 `text` 参数更新相应的 WOFF2 子集。字重与授权见 [字体来源](ASSET_SOURCES.md#local-fonts)。

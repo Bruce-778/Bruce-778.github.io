@@ -41,10 +41,11 @@ The website serves WOFF2 files from `public/assets/fonts/`. These were downloade
 
 | Typeface | Use | Source and license |
 | --- | --- | --- |
-| Instrument Sans | Latin body text, numbers and controls | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/instrumentsans) · [OFL](public/assets/fonts/instrumentsans-OFL.txt) |
-| Playfair Display | Bruce wordmark, name, English headings and italic motto | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/playfairdisplay) · [OFL](public/assets/fonts/playfairdisplay-OFL.txt) |
-| Noto Sans SC | Chinese body text and controls, subset for page copy | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc) · [OFL](public/assets/fonts/notosanssc-OFL.txt) |
-| Noto Serif SC | Subset for the Chinese name and headings | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notoserifsc) · [OFL](public/assets/fonts/notoserifsc-OFL.txt) |
+| Manrope | Latin headings, body text, numbers and controls | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope) · [OFL](public/assets/fonts/manrope-OFL.txt) |
+| Noto Sans SC | Chinese headings, body text and controls, subset for page copy | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc) · [OFL](public/assets/fonts/notosanssc-OFL.txt) |
+| Ma Shan Zheng | Chinese name, subset for 屠炳豪 | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/mashanzheng) · [OFL](public/assets/fonts/mashanzheng-OFL.txt) |
+| Allura | Wordmark and nickname, subset for Bruce | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/allura) · [OFL](public/assets/fonts/allura-OFL.txt) |
+| Newsreader | Motto, italic subset at optical size 26 and weight 430 | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/newsreader) · [OFL](public/assets/fonts/newsreader-OFL.txt) |
 
 ## University marks
 

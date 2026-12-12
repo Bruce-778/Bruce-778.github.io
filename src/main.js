@@ -156,7 +156,7 @@ const content = {
     ],
     hero: {
       title: 'Binghao Tu',
-      alias: '(Bruce)',
+      alias: 'Bruce',
       motto: 'Always be proud of yourself',
       education: [
         ['cityu', 'City University of Hong Kong', 'MSc in Computer and Information Engineering'],

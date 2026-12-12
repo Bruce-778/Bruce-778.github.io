@@ -1,27 +1,25 @@
 /* The font files are served with the page, including the Chinese characters used here. */
 @font-face {
-  font-family:'Instrument Sans';
-  src:url('/assets/fonts/instrument-sans.woff2') format('woff2');
-  font-weight:400 700;
+  font-family:'Manrope';
+  src:url('/assets/fonts/manrope.woff2') format('woff2');
+  font-weight:400 800;
   font-display:swap;
 }
 @font-face {
-  font-family:'Playfair Display';
-  src:url('/assets/fonts/playfair-display.woff2') format('woff2');
-  font-weight:400 600;
+  font-family:'Allura';
+  src:url('/assets/fonts/allura-bruce.woff2') format('woff2');
   font-display:swap;
 }
 @font-face {
-  font-family:'Playfair Display';
-  src:url('/assets/fonts/playfair-display-italic.woff2') format('woff2');
+  font-family:'Newsreader';
+  src:url('/assets/fonts/newsreader-motto.woff2') format('woff2');
   font-style:italic;
-  font-weight:400 600;
+  font-weight:430;
   font-display:swap;
 }
 @font-face {
-  font-family:'Noto Serif SC';
-  src:url('/assets/fonts/noto-serif-sc.woff2') format('woff2');
-  font-weight:500;
+  font-family:'Ma Shan Zheng';
+  src:url('/assets/fonts/ma-shan-zheng.woff2') format('woff2');
   font-display:swap;
 }
 @font-face {
@@ -54,8 +52,8 @@
     inset 0 1px 1px #fff,inset 0 -3px 5px #739aaf2f,
     0 0 0 1px #294c5d1f,0 2px 4px #24495d0d,0 7px 18px -8px #24495d42;
   --card-shadow:0 2px 3px #233d4903,0 12px 26px -16px #23475c18;
-  --serif:'Playfair Display','Noto Serif SC','Songti SC',serif;
-  --sans:'Instrument Sans','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --signature:'Allura','Snell Roundhand',cursive;
+  --sans:'Manrope','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; background:var(--paper); }
@@ -81,8 +79,8 @@ button,a { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .skip-link:focus { transform:translateY(0); }
 main:focus,section:focus { outline:none; }
 .section-pad,.site-footer { width:min(calc(100% - 2 * var(--gutter)),var(--max)); margin-inline:auto; }
-.section-heading h2 { font:500 clamp(28px,2.45vw,36px)/1.28 var(--serif); letter-spacing:-.025em; }
-.section-heading h2:lang(en) { font-size:clamp(28px,2.75vw,38px); line-height:1.18; letter-spacing:-.032em; }
+.section-heading h2 { font-size:clamp(26px,2.35vw,33px); font-weight:575; line-height:1.3; letter-spacing:.015em; }
+.section-heading h2:lang(en) { font-size:clamp(28px,2.65vw,37px); font-weight:640; line-height:1.22; letter-spacing:-.037em; }
 .icon { display:inline-flex; flex:none; width:18px; height:18px; color:var(--blue-deep); }
 .icon svg { display:block; width:100%; height:100%; fill:currentColor; }
 .content-link,.text-link {
@@ -210,8 +208,7 @@ main:focus,section:focus { outline:none; }
   display:flex;
   align-items:center;
   min-height:44px;
-  font:italic 520 35px/1 var(--serif);
-  letter-spacing:-.035em;
+  font:44px/1 var(--signature);
   transition:color .18s;
 }
 .wordmark:hover { color:var(--blue-deep); }
@@ -251,12 +248,31 @@ main:focus,section:focus { outline:none; }
   padding-block:clamp(34px,3.6vw,52px) clamp(54px,5.2vw,74px);
 }
 .hero-copy { min-width:0; container-type:inline-size; }
-.hero h1 { display:flex; align-items:baseline; gap:18px; font:500 clamp(49px,17.5cqi,94px)/1.1 var(--serif); letter-spacing:-.028em; }
-.hero h1:lang(en) { font-size:clamp(41px,15.3cqi,86px); }
+/* Keep the name and its signature in proportion to the available text column. */
+.hero h1 {
+  display:flex;
+  align-items:baseline;
+  gap:clamp(10px,3.8cqi,21px);
+  font-size:clamp(40px,16.5cqi,90px);
+  font-weight:625;
+  line-height:1.12;
+  letter-spacing:-.046em;
+}
+.hero h1:lang(en) { font-size:clamp(36px,14.5cqi,80px); }
+.hero h1 span { word-spacing:.06em; margin-left:-.065em; }
 .hero h1 span,.hero h1 small { white-space:nowrap; }
-.hero h1 small { color:var(--blue-deep); font:500 clamp(21px,5.3cqi,29px)/1.3 var(--serif); letter-spacing:-.035em; }
-.hero h1 small:lang(en) { font-size:clamp(17px,5cqi,26px); letter-spacing:-.02em; }
-.hero-motto { margin-top:18px; color:var(--blue-deep); font:italic 440 clamp(20px,4.8cqi,27px)/1.4 var(--serif); letter-spacing:-.01em; }
+.hero h1 small {
+  color:var(--blue-deep);
+  font:clamp(22px,7.5cqi,41px)/1.1 'Ma Shan Zheng','Kaiti SC',KaiTi,serif;
+  letter-spacing:.035em;
+  transform:translateY(-.1em) rotate(-4deg);
+}
+.hero h1 small:lang(en) {
+  font:clamp(26px,8.6cqi,47px)/1.1 var(--signature);
+  letter-spacing:normal;
+  transform:translateY(-.08em) rotate(-6deg);
+}
+.hero-motto { margin-top:clamp(12px,3.3cqi,18px); color:var(--blue-deep); font:italic 430 clamp(20px,4.8cqi,26px)/1.4 'Newsreader',Georgia,serif; }
 .hero-education { display:grid; gap:7px; margin-block:29px 27px; }
 .hero-education a { display:flex; align-items:baseline; gap:0 16px; width:fit-content; max-width:100%; min-height:38px; padding-block:6px; }
 .hero-education strong { color:var(--ink); font-weight:600; font-size:16px; line-height:1.55; }
@@ -319,8 +335,9 @@ main:focus,section:focus { outline:none; }
 /* About and highlights */
 .bt-profile-section { padding-block:var(--space); border-bottom:1px solid var(--line); }
 .bt-profile-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.93fr); gap:clamp(36px,6vw,90px); align-items:center; }
-.bt-profile-story p { margin-top:10px; font-size:clamp(16px,1.22vw,17px); color:var(--ink-soft); line-height:1.8; }
-.bt-profile-story .section-heading + p { margin-top:22px; }
+.bt-profile-story { container-type:inline-size; }
+.bt-profile-story p { margin-top:5px; font-size:clamp(16px,1.22vw,17px); font-weight:425; color:#324f60; line-height:1.65; }
+.bt-profile-story .section-heading + p { margin-top:18px; }
 .project-highlights { margin-top:30px; padding-top:16px; border-top:1px solid var(--line); }
 .project-highlights h3 { font-size:16px; line-height:1.45; }
 .project-highlights a { display:inline-flex; min-height:44px; align-items:center; }
@@ -525,7 +542,6 @@ main:focus,section:focus { outline:none; }
 @container (max-width:450px) {
   .hero-education a { display:grid; }
   .hero-qualification { font-size:14px; }
-  .hero h1 { gap:12px; }
   .hero-actions .content-link { padding-inline:16px; }
   .gallery-caption { padding:14px 16px; gap:12px; }
   .gallery-caption h3 { font-size:17px; }
@@ -546,6 +562,8 @@ main:focus,section:focus { outline:none; }
   .degree-meta { gap:6px 10px; }
 }
 @container (max-width:310px) {
+  .hero-education:lang(en) .hero-qualification { font-size:clamp(13px,4.7cqi,14px); letter-spacing:-.01em; }
+  .bt-profile-story p:lang(en) { font-size:clamp(14px,5.2cqi,16px); letter-spacing:-.01em; }
   .hero-actions:lang(en) .icon { display:none; }
 }
 
@@ -568,7 +586,6 @@ main:focus,section:focus { outline:none; }
   #intro { --lake-shift:clamp(0px,335px - 28vw,42px); }
   .hero { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:34px; }
   .bt-profile-layout { gap:36px; }
-  .bt-profile-story p { font-size:15px; }
   .project-highlights { margin-top:20px; }
   .recognition-row { grid-template-columns:1fr; gap:6px; }
   .publication-list { grid-template-columns:minmax(0,1fr); }
@@ -597,7 +614,7 @@ main:focus,section:focus { outline:none; }
   .header-inner { grid-template-columns:1fr auto 1fr; gap:8px; }
   .header-actions { gap:8px; }
   .header-github { display:flex; }
-  .wordmark { font-size:31px; }
+  .wordmark { font-size:39px; }
   .menu-toggle { display:flex; align-items:center; justify-content:center; gap:9px; min-height:44px; min-width:44px; padding:0 16px; font-size:14px; font-weight:550; }
   .site-nav {
     display:none;
@@ -686,7 +703,7 @@ main:focus,section:focus { outline:none; }
 @media (max-width:505px) {
   .header-github { display:none; }
   .lang-toggle { padding-inline:12px; gap:5px; }
-  .wordmark { font-size:29px; }
+  .wordmark { font-size:36px; }
   .bt-profile-metric dt { font-size:13px; }
   .publication-item { padding-block:20px; gap:10px 16px; grid-template-columns:32% minmax(0,1fr); }
   .publication-links { gap:14px; }
@@ -698,7 +715,7 @@ main:focus,section:focus { outline:none; }
   :root { --gutter:16px; --card-pad:15px; }
   .lang-toggle .icon { display:none; }
   .menu-toggle { padding-inline:11px; }
-  .wordmark { font-size:28px; }
+  .wordmark { font-size:32px; }
   .experience-result { column-gap:9px; }
   .experience-result li + li { padding-left:9px; }
   .project-results { gap:4px 7px; }
