@@ -221,6 +221,7 @@ main:focus,section:focus { outline:none; }
 .gallery-cover .gallery-media { height:calc(var(--image-height) + 32px); }
 .gallery-cover img { object-fit:contain; }
 .gallery-cover .gallery-caption { flex-direction:column; align-items:flex-start; padding:0; border:0; }
+.gallery-cover p { text-wrap:wrap; }
 
 /* Work and projects share a two-column grid. */
 .experience-section,.work-inner,.journey-section,.publications-section { padding-block:var(--space); }
@@ -389,7 +390,7 @@ main:focus,section:focus { outline:none; }
   .hero-actions .content-link { padding-inline:16px; }
   .gallery-caption { padding:14px 16px; gap:12px; }
   .gallery-caption h3 { font-size:17px; }
-  .gallery-cover { padding:15px; gap:14px; grid-template-columns:46% minmax(0,1fr); }
+  .gallery-cover { padding:15px; gap:14px; grid-template-columns:minmax(0,46%) minmax(130px,1fr); }
   .gallery-cover .gallery-media { height:calc(var(--image-height) + 20px); }
   .project-meta { align-items:flex-start; flex-direction:column; gap:7px; }
   .education-meta { flex-direction:column; align-items:flex-start; }
